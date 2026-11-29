@@ -1,14 +1,16 @@
 import { FolderKanban, Mail, Newspaper, Plus, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { Suspense } from "react";
 import { PageHeader } from "@/components/admin/page-header";
 import { buttonClass } from "@/components/ui/button";
 import { getDashboard } from "@/lib/admin/data";
 import { formatDate } from "@/lib/admin/format";
+import AdminPanelLoading from "./loading";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-export default async function DashboardPage() {
+async function DashboardContent() {
   const data = await getDashboard();
 
   const stats = [
@@ -34,11 +36,6 @@ export default async function DashboardPage() {
 
   return (
     <>
-      <PageHeader
-        title="Dashboard"
-        description="Ringkasan isi website dan pesan masuk."
-      />
-
       <ul className="grid gap-4 sm:grid-cols-3">
         {stats.map(({ label, value, href, Icon }) => (
           <li key={label}>
@@ -111,6 +108,20 @@ export default async function DashboardPage() {
           </ul>
         )}
       </section>
+    </>
+  );
+}
+
+export default function DashboardPage() {
+  return (
+    <>
+      <PageHeader
+        title="Dashboard"
+        description="Ringkasan isi website dan pesan masuk."
+      />
+      <Suspense fallback={<AdminPanelLoading />}>
+        <DashboardContent />
+      </Suspense>
     </>
   );
 }

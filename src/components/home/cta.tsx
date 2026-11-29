@@ -14,18 +14,14 @@ export async function Cta({ email }: { email: string | null }) {
       <Container>
         <Reveal>
           <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-surface/95 px-6 py-16 text-center shadow-[var(--shadow-elevated)] sm:px-14 sm:py-20 dark:ring-1 dark:ring-inset dark:ring-white/[0.05]">
-            {/* Aksen geometris sudut khas referensi (cobalt kanan atas + dot-grid + glow) */}
+            {/* Aksen geometris sudut tegas ala referensi (tanpa neon blur blob) */}
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute -top-10 -right-10 h-28 w-44 rounded-2xl bg-accent-secondary/25 blur-2xl"
+              className="pointer-events-none absolute top-0 right-8 h-2.5 w-24 rounded-b-lg bg-accent-secondary"
             />
             <div
               aria-hidden="true"
-              className="pointer-events-none absolute top-0 right-8 h-3 w-24 rounded-b-xl bg-accent-secondary"
-            />
-            <div
-              aria-hidden="true"
-              className="pointer-events-none absolute bottom-0 left-8 h-3 w-20 rounded-t-xl bg-accent/80"
+              className="pointer-events-none absolute bottom-0 left-8 h-2.5 w-20 rounded-t-lg bg-accent"
             />
             <div
               aria-hidden="true"

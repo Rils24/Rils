@@ -57,13 +57,13 @@ export async function Services({
               return (
                 <StaggerItem
                   key={service.id}
-                  className={`group relative flex items-start gap-5 rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-accent-secondary/50 hover:shadow-[var(--shadow-card-hover)] sm:p-6 dark:ring-1 dark:ring-inset dark:ring-white/[0.04] ${
+                  className={`group relative flex items-start gap-5 rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[var(--shadow-card-hover)] sm:p-6 dark:ring-1 dark:ring-inset dark:ring-white/[0.04] ${
                     index === 0
                       ? "md:-rotate-[0.8deg] md:hover:rotate-0"
                       : ""
                   }`}
                 >
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary text-white shadow-[0_10px_24px_-6px_rgba(59,91,255,0.55)] transition-transform duration-250 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary text-white shadow-sm transition-transform duration-250 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105">
                     <Icon
                       aria-hidden="true"
                       className="size-5"
@@ -136,7 +136,6 @@ export async function Services({
                 <Magnetic strength={0.2}>
                   <Link
                     href="/contact"
-                    prefetch={true}
                     className={buttonClass("primary", "lg")}
                   >
                     {hero("contact")}
@@ -148,7 +147,6 @@ export async function Services({
                 <Magnetic strength={0.2}>
                   <Link
                     href="/contact"
-                    prefetch={true}
                     className={buttonClass("secondary", "lg")}
                   >
                     {hero("contact")}

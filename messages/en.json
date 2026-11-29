@@ -33,7 +33,8 @@
     "contact": "Contact Me",
     "downloadCv": "Download CV",
     "roles": "Roles",
-    "scrollCue": "Scroll to explore"
+    "scrollCue": "Scroll to explore",
+    "available": "Available for projects"
   },
   "Skills": {
     "label": "Tech stack and skills"

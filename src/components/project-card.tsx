@@ -45,7 +45,7 @@ export function ProjectCard({
 }) {
   if (variant === "gallery") {
     return (
-      <article className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border/90 bg-surface shadow-[var(--shadow-card)] transition-all duration-250 ease-out focus-within:ring-2 focus-within:ring-accent hover:-translate-y-1 hover:border-accent-secondary/60 hover:shadow-[var(--shadow-card-hover)] dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+      <article className="group relative aspect-[4/3] overflow-hidden rounded-2xl border border-border/90 bg-surface shadow-[var(--shadow-card)] transition-all duration-250 ease-out focus-within:ring-2 focus-within:ring-accent hover:-translate-y-1 hover:border-foreground/25 hover:shadow-[var(--shadow-card-hover)] dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
         <div className="absolute inset-0 transition-transform duration-500 ease-out motion-safe:group-hover:scale-105">
           <CoverImage
             src={project.thumbnailUrl}
@@ -72,7 +72,7 @@ export function ProjectCard({
         {/* Konten bawah kartu */}
         <div className="absolute inset-x-0 bottom-0 flex flex-col p-5 sm:p-6">
           {project.categoryName && (
-            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#98afff] uppercase">
+            <p className="text-[11px] font-semibold tracking-[0.14em] text-[#93c5fd] uppercase">
               {project.categoryName}
             </p>
           )}
@@ -103,7 +103,7 @@ export function ProjectCard({
   }
 
   return (
-    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/90 bg-surface shadow-[var(--shadow-card)] transition-all duration-250 ease-out focus-within:ring-2 focus-within:ring-accent hover:-translate-y-1 hover:border-accent-secondary/50 hover:shadow-[var(--shadow-card-hover)] dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+    <article className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-border/90 bg-surface shadow-[var(--shadow-card)] transition-all duration-250 ease-out focus-within:ring-2 focus-within:ring-accent hover:-translate-y-1 hover:border-foreground/25 hover:shadow-[var(--shadow-card-hover)] dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
       <div className="relative aspect-[16/10] overflow-hidden border-b border-border/80">
         {/* Zoom gambar saat hover (hanya transform). */}
         <div className="absolute inset-0 transition-transform duration-500 ease-out motion-safe:group-hover:scale-105">

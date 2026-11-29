@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { BrandMark } from "@/components/icons/brand";
 import { Link } from "@/i18n/navigation";
 import { Container } from "@/components/ui/container";
 import { getCurrentYear, getProfile } from "@/lib/data";
@@ -20,16 +21,9 @@ export async function Footer() {
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-[0.12em] uppercase"
+            className="group inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-[0.12em] uppercase"
           >
-            <span
-              aria-hidden="true"
-              className="inline-flex size-7 items-center justify-center rounded-full bg-accent-solid/15 text-accent"
-            >
-              <svg viewBox="0 0 24 24" className="size-3.5 fill-current">
-                <path d="M12.7 2.3a1 1 0 0 0-1.5.5C9.7 6.4 6.5 8.8 6.5 13.4a5.5 5.5 0 0 0 11 0c0-3.1-1.6-6.2-4.8-11.1Zm-.7 14.2a2.4 2.4 0 0 1-2.4-2.4c0-1.5.9-2.8 2.4-4.5 1.5 1.7 2.4 3 2.4 4.5a2.4 2.4 0 0 1-2.4 2.4Z" />
-              </svg>
-            </span>
+            <BrandMark className="size-7" />
             {shortName}
           </Link>
           <p className="mt-2.5 max-w-sm text-sm text-muted">{t("tagline")}</p>
@@ -48,7 +42,6 @@ export async function Footer() {
               <li key={href}>
                 <Link
                   href={href}
-                  prefetch={true}
                   className="cursor-pointer text-muted transition-colors duration-150 hover:text-foreground"
                 >
                   {label}

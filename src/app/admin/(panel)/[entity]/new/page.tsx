@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { EntityForm } from "@/components/admin/entity-form";
 import { PageHeader } from "@/components/admin/page-header";
 import { getCategoryOptions } from "@/lib/admin/data";
 import { ENTITIES, isEntityKey, toFormValues } from "@/lib/admin/entities";
+import AdminPanelLoading from "../../loading";
 
 export async function generateMetadata({
   params,
@@ -16,9 +18,9 @@ export async function generateMetadata({
   };
 }
 
-export default async function NewEntityPage({
+async function NewEntityContent({
   params,
-}: PageProps<"/admin/[entity]/new">) {
+}: Pick<PageProps<"/admin/[entity]/new">, "params">) {
   const { entity: key } = await params;
   if (!isEntityKey(key)) notFound();
   const entity = ENTITIES[key];
@@ -38,5 +40,15 @@ export default async function NewEntityPage({
         categoryOptions={categoryOptions}
       />
     </>
+  );
+}
+
+export default function NewEntityPage({
+  params,
+}: PageProps<"/admin/[entity]/new">) {
+  return (
+    <Suspense fallback={<AdminPanelLoading />}>
+      <NewEntityContent params={params} />
+    </Suspense>
   );
 }

@@ -81,7 +81,7 @@ export async function Experience({
                 return (
                   <StaggerItem
                     key={job.id}
-                    className="group flex h-full flex-col rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-accent-secondary/55 hover:shadow-[var(--shadow-card-hover)] dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+                    className="group flex h-full flex-col rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[var(--shadow-card-hover)] dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
                   >
                     <div className="flex items-center justify-between gap-3">
                       <p className="inline-flex items-center rounded-full bg-accent-secondary-soft px-3 py-1 text-[11px] font-semibold tracking-wider text-accent-secondary-text uppercase tabular-nums">
@@ -154,11 +154,11 @@ export async function Experience({
                   {educations.map((edu) => (
                     <li
                       key={edu.id}
-                      className="flex flex-1 items-start gap-4 rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-accent-secondary/50 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+                      className="flex flex-1 items-start gap-4 rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-foreground/25 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
                     >
                       <span
                         aria-hidden="true"
-                        className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary text-white shadow-[0_10px_24px_-6px_rgba(59,91,255,0.5)]"
+                        className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary text-white shadow-sm"
                       >
                         <GraduationCap className="size-5" strokeWidth={1.9} />
                       </span>
@@ -199,7 +199,7 @@ export async function Experience({
                   {certifications.map((cert) => (
                     <li
                       key={cert.id}
-                      className="flex h-full items-start justify-between gap-4 rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-accent-secondary/50 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+                      className="flex h-full items-start justify-between gap-4 rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-foreground/25 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
                     >
                       <div className="flex items-start gap-3.5">
                         <span

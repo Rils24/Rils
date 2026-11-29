@@ -5,55 +5,52 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /*
- * Palet dual-accent (Coral Red CTA + Cobalt Blue highlight) di atas kanvas
- * charcoal gelap ala studio kreatif, tetap lolos kontras WCAG AA di kedua tema:
- * - accent            : #F04452 untuk elemen dekoratif (garis, titik, underline)
- * - accent-text       : teks aksen merah dengan kontras >= 4.5:1
- * - accent-solid      : latar tombol pill berteks putih (>= 4.8:1)
- * - accent-secondary  : #3B5BFF untuk badge ikon layanan, tanda kutip, sorotan kartu
- * - role-tint         : warna steel-slate untuk judul peran di sisi kanan hero
- * - shadow-*          : elevasi adaptif terang/gelap agar kartu tetap bersih di kedua tema
+ * Palet studio disiplin (60-30-10) berbasis rekomendasi UI/UX Pro Max:
+ * - Dasar netral matte charcoal (Zinc) tanpa tint ungu/biru berlebihan
+ * - accent           : Crimson-Coral (#E5484D) khusus CTA utama & indikator aktif
+ * - accent-secondary : Royal Cobalt (#2563EB) terbatas untuk ikon layanan & sorotan jurnal
+ * - Elevasi bayangan murni netral (bebas neon glow berwarna) dan lulus kontras WCAG AA
  */
 :root {
-  --background: #f7f8fb;
+  --background: #fafafa;
   --surface: #ffffff;
-  --surface-2: #edf0f6;
-  --foreground: #111319;
-  --muted: #50586a;
-  --border: #dfe4ee;
-  --accent: #ef3e4d;
-  --accent-text: #c22231;
-  --accent-solid: #d92d3d;
-  --accent-solid-hover: #bd2130;
+  --surface-2: #f4f4f5;
+  --foreground: #09090b;
+  --muted: #52525b;
+  --border: #e4e4e7;
+  --accent: #e5484d;
+  --accent-text: #c22530;
+  --accent-solid: #d93843;
+  --accent-solid-hover: #be2631;
   --accent-foreground: #ffffff;
-  --accent-secondary: #3454f5;
-  --accent-secondary-soft: rgba(52, 84, 245, 0.1);
-  --accent-secondary-text: #2744d6;
-  --role-tint: #4a5e7a;
-  --shadow-card: 0 12px 30px -18px rgba(17, 24, 39, 0.14);
-  --shadow-card-hover: 0 20px 44px -18px rgba(52, 84, 245, 0.22);
-  --shadow-elevated: 0 24px 60px -24px rgba(17, 24, 39, 0.18);
+  --accent-secondary: #2563eb;
+  --accent-secondary-soft: rgba(37, 99, 235, 0.09);
+  --accent-secondary-text: #1d4ed8;
+  --role-tint: #52525b;
+  --shadow-card: 0 8px 24px -16px rgba(9, 9, 11, 0.09);
+  --shadow-card-hover: 0 18px 36px -18px rgba(9, 9, 11, 0.14);
+  --shadow-elevated: 0 24px 56px -24px rgba(9, 9, 11, 0.16);
 }
 
 .dark {
-  --background: #121318;
-  --surface: #1a1c24;
-  --surface-2: #222531;
-  --foreground: #f5f6f8;
-  --muted: #9aa3b5;
-  --border: #2a2e3d;
-  --accent: #f24857;
-  --accent-text: #ff7581;
-  --accent-solid: #e13546;
-  --accent-solid-hover: #f24857;
+  --background: #111113;
+  --surface: #18181b;
+  --surface-2: #222226;
+  --foreground: #f4f4f5;
+  --muted: #a1a1aa;
+  --border: #2a2a30;
+  --accent: #e5484d;
+  --accent-text: #f87171;
+  --accent-solid: #dc3b46;
+  --accent-solid-hover: #ea4b56;
   --accent-foreground: #ffffff;
-  --accent-secondary: #3b5bff;
-  --accent-secondary-soft: rgba(59, 91, 255, 0.16);
-  --accent-secondary-text: #859eff;
-  --role-tint: #8ea3be;
-  --shadow-card: 0 16px 36px -22px rgba(0, 0, 0, 0.72);
-  --shadow-card-hover: 0 24px 52px -20px rgba(59, 91, 255, 0.3);
-  --shadow-elevated: 0 32px 84px -32px rgba(0, 0, 0, 0.84);
+  --accent-secondary: #2563eb;
+  --accent-secondary-soft: rgba(37, 99, 235, 0.14);
+  --accent-secondary-text: #60a5fa;
+  --role-tint: #94a3b8;
+  --shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.68);
+  --shadow-card-hover: 0 22px 46px -20px rgba(0, 0, 0, 0.85);
+  --shadow-elevated: 0 28px 68px -28px rgba(0, 0, 0, 0.85);
 }
 
 @theme inline {
@@ -163,7 +160,7 @@
   display: flex;
   width: max-content;
   will-change: transform;
-  animation: marquee-scroll 36s linear infinite;
+  animation: marquee-scroll 48s linear infinite;
 }
 .group:hover .marquee {
   animation-play-state: paused;
@@ -184,35 +181,35 @@
   }
 }
 
-/* Efek dot-grid dekoratif halus untuk banner CTA dan placeholder studio. */
+/* Efek dot-grid dekoratif halus untuk banner CTA dan cover editorial. */
 .bg-dot-grid {
   background-image: radial-gradient(
-    color-mix(in srgb, var(--foreground) 18%, transparent) 1px,
+    color-mix(in srgb, var(--foreground) 16%, transparent) 1px,
     transparent 1px
   );
   background-size: 16px 16px;
 }
 
-/* Cahaya lembut di belakang potret hero tanpa bingkai (foto transparan). */
+/* Pencahayaan key-light studio monokrom lembut di belakang potret (bebas neon). */
 .hero-head-glow {
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--accent-secondary) 8%, transparent) 0%,
-    transparent 70%
+    rgba(9, 9, 11, 0.05) 0%,
+    transparent 72%
   );
 }
 .dark .hero-head-glow {
   background: radial-gradient(
     closest-side,
-    color-mix(in srgb, var(--accent-secondary) 32%, transparent) 0%,
-    color-mix(in srgb, var(--accent-secondary) 10%, transparent) 55%,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.025) 52%,
     transparent 78%
   );
 }
 
-/* Cahaya tepi tipis di dark mode agar siluet rambut & bahu tetap terbaca. */
+/* Rim-light netral tipis di dark mode agar siluet rambut & bahu tetap tegas. */
 .dark .hero-portrait img {
-  filter: drop-shadow(0 0 1px rgba(168, 188, 255, 0.35));
+  filter: drop-shadow(0 0 1px rgba(255, 255, 255, 0.22));
 }
 
 /* Lenis (smooth scroll), disalin dari lenis/dist/lenis.css. */

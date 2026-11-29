@@ -29,7 +29,7 @@ export async function SkillMarquee({ skills }: { skills: Skill[] }) {
       {track.map((item, i) => (
         <li
           key={`${item.key}-${i}`}
-          className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-border/85 bg-surface/90 px-4 py-2 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-accent-secondary/50 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+          className="inline-flex shrink-0 items-center gap-2.5 rounded-full border border-border/85 bg-surface/90 px-4 py-2 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-foreground/25 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
         >
           <TechIcon name={item.iconName} className="size-4.5" />
           <span className="font-display text-sm font-semibold tracking-[0.03em] whitespace-nowrap text-foreground/90">

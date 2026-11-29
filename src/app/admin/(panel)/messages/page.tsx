@@ -1,12 +1,14 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { MessageItem } from "@/components/admin/message-item";
 import { PageHeader } from "@/components/admin/page-header";
 import { getMessages } from "@/lib/admin/data";
 import { formatDate } from "@/lib/admin/format";
+import AdminPanelLoading from "../loading";
 
 export const metadata: Metadata = { title: "Pesan" };
 
-export default async function MessagesPage() {
+async function MessagesContent() {
   const messages = await getMessages();
   const unread = messages.filter((m) => !m.is_read).length;
 
@@ -38,5 +40,13 @@ export default async function MessagesPage() {
         </div>
       )}
     </>
+  );
+}
+
+export default function MessagesPage() {
+  return (
+    <Suspense fallback={<AdminPanelLoading />}>
+      <MessagesContent />
+    </Suspense>
   );
 }

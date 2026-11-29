@@ -18,7 +18,6 @@ export type Project = Tables<"projects"> & {
 };
 export type Post = Tables<"posts">;
 export type Service = Tables<"services">;
-export type Testimonial = Tables<"testimonials">;
 export type Skill = Tables<"skills">;
 export type Experience = Tables<"experiences">;
 export type Education = Tables<"educations">;
@@ -105,18 +104,6 @@ export async function getServices(): Promise<Service[]> {
     .select("*")
     .order("sort_order");
   if (error) fail("services", error.message);
-  return data;
-}
-
-export async function getTestimonials(): Promise<Testimonial[]> {
-  "use cache";
-  cacheLife("days");
-  cacheTag("testimonials");
-  const { data, error } = await createPublicClient()
-    .from("testimonials")
-    .select("*")
-    .order("sort_order");
-  if (error) fail("testimonials", error.message);
   return data;
 }
 

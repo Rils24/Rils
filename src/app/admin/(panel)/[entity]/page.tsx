@@ -2,12 +2,14 @@ import { Pencil, Plus } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { DeleteRecord } from "@/components/admin/delete-record";
 import { PageHeader } from "@/components/admin/page-header";
 import { buttonClass } from "@/components/ui/button";
 import { listRecords } from "@/lib/admin/data";
 import { ENTITIES, isEntityKey, type Column } from "@/lib/admin/entities";
 import { formatDate } from "@/lib/admin/format";
+import AdminPanelLoading from "../loading";
 
 export async function generateMetadata({
   params,
@@ -43,9 +45,9 @@ function Cell({ column, value }: { column: Column; value: unknown }) {
   }
 }
 
-export default async function EntityListPage({
+async function EntityListContent({
   params,
-}: PageProps<"/admin/[entity]">) {
+}: Pick<PageProps<"/admin/[entity]">, "params">) {
   const { entity: key } = await params;
   if (!isEntityKey(key)) notFound();
 
@@ -140,5 +142,15 @@ export default async function EntityListPage({
         </div>
       )}
     </>
+  );
+}
+
+export default function EntityListPage({
+  params,
+}: PageProps<"/admin/[entity]">) {
+  return (
+    <Suspense fallback={<AdminPanelLoading />}>
+      <EntityListContent params={params} />
+    </Suspense>
   );
 }

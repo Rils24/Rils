@@ -9,8 +9,8 @@ export function HeroTopoBg() {
       data-parallax="bg"
       className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
     >
-      {/* Sorotan studio lembut di belakang potret */}
-      <div className="absolute top-1/2 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(59,91,255,0.16)_0%,rgba(242,72,87,0.08)_42%,transparent_70%)] blur-3xl dark:opacity-100 opacity-50" />
+      {/* Pencahayaan studio monokrom halus di belakang potret */}
+      <div className="absolute top-1/2 left-1/2 h-[34rem] w-[34rem] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[radial-gradient(circle,rgba(255,255,255,0.045)_0%,transparent_68%)] opacity-0 dark:opacity-100" />
 
       {/* Kontur gelombang topografi */}
       <svg

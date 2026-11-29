@@ -5,9 +5,9 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { getFormatter, getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { Markdown } from "@/components/markdown";
+import { JournalCover } from "@/components/post-card";
 import { ShareButtons } from "@/components/share-buttons";
 import { Container } from "@/components/ui/container";
-import { CoverImage } from "@/components/ui/cover-image";
 import { Link } from "@/i18n/navigation";
 import { localized, readingMinutes } from "@/lib/content";
 import { getPost, getPosts, getProfile } from "@/lib/data";
@@ -106,9 +106,10 @@ export default async function PostPage({
         </header>
 
         <div className="relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-border">
-          <CoverImage
-            src={post.cover_url}
-            alt=""
+          <JournalCover
+            slug={post.slug}
+            title={title}
+            coverUrl={post.cover_url}
             placeholder={common("imageComingSoon")}
             sizes="(min-width: 808px) 760px, 100vw"
             priority

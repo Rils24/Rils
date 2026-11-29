@@ -156,7 +156,6 @@ export function HeroPhoto({
 
   return (
     <div ref={ref} className="relative">
-      <HeroBlob />
       <m.div
         style={{
           rotateX,
@@ -166,7 +165,7 @@ export function HeroPhoto({
         }}
         className="relative aspect-[3/4]"
       >
-        {/* Cahaya studio lembut di belakang kepala & bahu agar siluet tetap tegas */}
+        {/* Cahaya key-light studio monokrom di belakang kepala & bahu */}
         <div
           aria-hidden="true"
           className="hero-head-glow pointer-events-none absolute top-[-4%] left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-full motion-safe:animate-fade-in"
@@ -183,19 +182,6 @@ export function HeroPhoto({
           </div>
         </div>
       </m.div>
-    </div>
-  );
-}
-
-/** Cahaya ambien statis berbasis CSS (tanpa loop animasi JS blur-3xl yang berat). */
-function HeroBlob() {
-  return (
-    <div
-      aria-hidden="true"
-      className="pointer-events-none absolute -inset-12 -z-10"
-    >
-      <div className="absolute -top-4 -right-4 size-3/4 rounded-full bg-[radial-gradient(circle,var(--accent-secondary)_0%,transparent_68%)] opacity-15 blur-3xl dark:opacity-30" />
-      <div className="absolute -bottom-6 -left-6 size-2/3 rounded-full bg-[radial-gradient(circle,var(--accent)_0%,transparent_68%)] opacity-10 blur-3xl dark:opacity-20" />
     </div>
   );
 }

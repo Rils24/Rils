@@ -288,6 +288,22 @@ export function TechIcon({ name, className = "size-4" }: TechIconProps) {
     );
   }
 
+  // --- VITE ---
+  if (key === "vite" || key === "vitejs" || key === "vite js") {
+    return (
+      <svg {...svgProps}>
+        <path
+          d="M20.6 5.4 12.6 20c-.3.5-1 .5-1.2 0L3.4 5.4c-.3-.5.2-1.1.8-1l7.8 1.4 7.8-1.4c.6-.1 1.1.5.8 1Z"
+          fill="#646CFF"
+        />
+        <path
+          d="M15.6 3 9.7 4.2c-.3.1-.5.3-.5.6l-.4 6.1c0 .4.4.7.8.6l1.7-.4c.4-.1.7.3.6.7l-.5 2.6c-.1.4.3.8.7.6l1.1-.3c.4-.1.7.2.6.6l-.8 3.9c-.1.3.4.5.6.2l4.7-9.4c.2-.4-.1-.8-.6-.7l-1.8.3c-.4.1-.7-.3-.6-.7l1.1-4.1c.1-.4-.3-.8-.7-.8Z"
+          fill="#FFCA28"
+        />
+      </svg>
+    );
+  }
+
   // --- TAILWIND CSS ---
   if (key.includes("tailwind")) {
     return (
@@ -653,7 +669,12 @@ export function TechIcon({ name, className = "size-4" }: TechIconProps) {
   }
 
   // --- SEMANTIC FALLBACKS FOR DOMAIN & SOFT SKILLS ---
-  if (key.includes("design") || key.includes("desain") || key.includes("ui") || key.includes("ux")) {
+  if (
+    key.includes("design") ||
+    key.includes("desain") ||
+    /\bui\b/.test(key) ||
+    /\bux\b/.test(key)
+  ) {
     return <Palette aria-hidden="true" className={`${className} shrink-0 text-[#a855f7]`} strokeWidth={1.9} />;
   }
   if (key.includes("data") || key.includes("analis") && key.includes("data") || key.includes("analytics")) {
@@ -665,13 +686,19 @@ export function TechIcon({ name, className = "size-4" }: TechIconProps) {
   if (key.includes("kolaborasi") || key.includes("klien") || key.includes("client") || key.includes("team")) {
     return <Users aria-hidden="true" className={`${className} shrink-0 text-accent`} strokeWidth={1.9} />;
   }
-  if (key.includes("ai") || key.includes("machine learning")) {
+  if (/\bai\b/.test(key) || key.includes("machine learning")) {
     return <Sparkles aria-hidden="true" className={`${className} shrink-0 text-[#a855f7]`} strokeWidth={1.9} />;
   }
   if (key.includes("sql") || key.includes("database") || key.includes("sqlite")) {
     return <Database aria-hidden="true" className={`${className} shrink-0 text-[#0ea5e9]`} strokeWidth={1.9} />;
   }
-  if (key.includes("linux") || key.includes("bash") || key.includes("cli") || key.includes("api") || key.includes("rest")) {
+  if (
+    key.includes("linux") ||
+    key.includes("bash") ||
+    /\bcli\b/.test(key) ||
+    /\bapi\b/.test(key) ||
+    /\brest\b/.test(key)
+  ) {
     return <Terminal aria-hidden="true" className={`${className} shrink-0 text-[#f59e0b]`} strokeWidth={1.9} />;
   }
   if (key.includes("erp") || key.includes("sistem")) {

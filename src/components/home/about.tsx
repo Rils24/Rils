@@ -119,7 +119,6 @@ export async function About({
               <Magnetic strength={0.2}>
                 <Link
                   href="/contact"
-                  prefetch={true}
                   className={buttonClass("secondary", "lg")}
                 >
                   {hero("contact")}
@@ -143,7 +142,7 @@ export async function About({
               return (
                 <StaggerItem
                   key={group}
-                  className="rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-accent-secondary/50 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+                  className="flex h-full flex-col rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-foreground/25 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">
@@ -173,7 +172,7 @@ export async function About({
                       return (
                         <li
                           key={skill.id}
-                          className="inline-flex items-center gap-2 rounded-xl border border-border/90 bg-surface-2/65 px-3 py-1.5 text-xs font-medium text-foreground/95 transition-all duration-150 hover:-translate-y-0.5 hover:border-accent-secondary/50 hover:bg-surface-2"
+                          className="inline-flex items-center gap-2 rounded-xl border border-border/90 bg-surface-2/65 px-3 py-1.5 text-xs font-medium text-foreground/95 transition-all duration-150 hover:-translate-y-0.5 hover:border-foreground/25 hover:bg-surface-2"
                         >
                           <TechIcon name={iconKey} className="size-4" />
                           <span>{label}</span>

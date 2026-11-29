@@ -54,7 +54,6 @@ export async function FeaturedProjects({
           <Magnetic strength={0.2}>
             <Link
               href="/projects"
-              prefetch={true}
               className={buttonClass("secondary", "lg", "group")}
             >
               {t("viewAll")}

@@ -52,17 +52,26 @@ export async function Hero({ profile }: { profile: Profile }) {
             (mis. APRIALSYAH) selalu utuh satu baris tanpa pernah terpotong.
             Potret berdiri di garis bawah hero (rata bawah), teks di tengah. */}
         <div className="grid flex-1 items-center gap-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)_minmax(0,0.95fr)] lg:gap-8">
-          {/* Kolom Kiri — Lokasi, Nama Display Utuh & Bio Singkat */}
+          {/* Kolom Kiri — Status Aktif, Lokasi, Nama Display Utuh & Bio Singkat */}
           <div data-parallax="name" className="relative z-20 order-1 lg:pb-16">
-            {location && (
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/85 px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur-sm motion-safe:animate-fade-up dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
-                <MapPin
+            <div className="mb-5 flex flex-wrap items-center gap-2 motion-safe:animate-fade-up">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border/85 bg-surface/90 px-3 py-1.5 text-xs font-medium text-foreground/90 backdrop-blur-sm dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+                <span
                   aria-hidden="true"
-                  className="size-3.5 shrink-0 text-accent"
+                  className="size-2 rounded-full bg-[#22c55e]"
                 />
-                <span>{location}</span>
-              </p>
-            )}
+                <span>{t("available")}</span>
+              </span>
+              {location && (
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/85 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur-sm dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+                  <MapPin
+                    aria-hidden="true"
+                    className="size-3.5 shrink-0 text-accent"
+                  />
+                  <span>{location}</span>
+                </p>
+              )}
+            </div>
 
             <h1
               id="hero-name"
@@ -138,7 +147,6 @@ export async function Hero({ profile }: { profile: Profile }) {
               <Magnetic strength={0.2}>
                 <Link
                   href="/contact"
-                  prefetch={true}
                   className={buttonClass("primary", "lg")}
                 >
                   {t("contact")}

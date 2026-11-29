@@ -127,20 +127,34 @@ select * from (values
 where not exists (select 1 from public.services);
 
 -- -----------------------------------------------------------------------------
--- Skill
+-- Skill & Tech Stack
 -- -----------------------------------------------------------------------------
 insert into public.skills (name_id, name_en, group_name, sort_order)
 select * from (values
-  ('HTML', 'HTML', 'frontend', 1),
-  ('CSS', 'CSS', 'frontend', 2),
-  ('JavaScript', 'JavaScript', 'frontend', 3),
-  ('Web Design', 'Web Design', 'frontend', 4),
-  ('Laravel', 'Laravel', 'backend', 5),
-  ('Filament', 'Filament', 'backend', 6),
-  ('MySQL', 'MySQL', 'database', 7),
-  ('Analisis Data', 'Data Analysis', 'other', 8),
-  ('Analisis Kebutuhan Sistem', 'Requirements Analysis', 'other', 9),
-  ('Kolaborasi dengan Klien', 'Client Collaboration', 'other', 10)
+  ('React', 'React', 'frontend', 1),
+  ('Next.js', 'Next.js', 'frontend', 2),
+  ('Vite', 'Vite', 'frontend', 3),
+  ('TypeScript', 'TypeScript', 'frontend', 4),
+  ('JavaScript', 'JavaScript', 'frontend', 5),
+  ('Tailwind CSS', 'Tailwind CSS', 'frontend', 6),
+  ('HTML', 'HTML', 'frontend', 7),
+  ('CSS', 'CSS', 'frontend', 8),
+  ('Web Design', 'Web Design', 'frontend', 9),
+  ('Laravel', 'Laravel', 'backend', 10),
+  ('Filament', 'Filament', 'backend', 11),
+  ('PHP', 'PHP', 'backend', 12),
+  ('Node.js', 'Node.js', 'backend', 13),
+  ('Java', 'Java', 'backend', 14),
+  ('REST API', 'REST API', 'backend', 15),
+  ('PostgreSQL', 'PostgreSQL', 'database', 16),
+  ('MySQL', 'MySQL', 'database', 17),
+  ('Supabase', 'Supabase', 'database', 18),
+  ('Git', 'Git', 'other', 19),
+  ('GitHub', 'GitHub', 'other', 20),
+  ('Figma', 'Figma', 'other', 21),
+  ('Analisis Data', 'Data Analysis', 'other', 22),
+  ('Analisis Kebutuhan Sistem', 'Requirements Analysis', 'other', 23),
+  ('Kolaborasi dengan Klien', 'Client Collaboration', 'other', 24)
 ) as v
 where not exists (select 1 from public.skills);
 

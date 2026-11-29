@@ -1,7 +1,9 @@
 import { getTranslations } from "next-intl/server";
+import { BrandMark } from "@/components/icons/brand";
 import { Link } from "@/i18n/navigation";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { Magnetic } from "@/components/motion/magnetic";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -30,17 +32,9 @@ export async function Navbar() {
       <Container className="relative flex h-[4.5rem] items-center justify-between gap-4">
         <Link
           href="/"
-          prefetch={true}
           className="group inline-flex cursor-pointer items-center gap-2.5 font-display text-base font-extrabold tracking-[0.12em] uppercase"
         >
-          <span
-            aria-hidden="true"
-            className="inline-flex size-8 items-center justify-center rounded-full bg-accent-solid/15 text-accent ring-1 ring-accent/20 transition-transform duration-200 group-hover:scale-105"
-          >
-            <svg viewBox="0 0 24 24" className="size-4 fill-current">
-              <path d="M12.7 2.3a1 1 0 0 0-1.5.5C9.7 6.4 6.5 8.8 6.5 13.4a5.5 5.5 0 0 0 11 0c0-3.1-1.6-6.2-4.8-11.1Zm-.7 14.2a2.4 2.4 0 0 1-2.4-2.4c0-1.5.9-2.8 2.4-4.5 1.5 1.7 2.4 3 2.4 4.5a2.4 2.4 0 0 1-2.4 2.4Z" />
-            </svg>
-          </span>
+          <BrandMark className="size-8" />
           <span>{shortName}</span>
         </Link>
 
@@ -56,7 +50,6 @@ export async function Navbar() {
           <Magnetic strength={0.18}>
             <Link
               href="/contact"
-              prefetch={true}
               className={buttonClass(
                 "primary",
                 "md",
@@ -69,6 +62,7 @@ export async function Navbar() {
           <MobileMenu items={items} />
         </div>
       </Container>
+      <ScrollProgress />
     </header>
   );
 }

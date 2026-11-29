@@ -58,7 +58,6 @@ export async function LatestPosts({ posts }: { posts: Post[] }) {
               <Magnetic strength={0.2}>
                 <Link
                   href="/blog"
-                  prefetch={true}
                   className={buttonClass("primary", "lg", "group")}
                 >
                   {t("viewAll")}

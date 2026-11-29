@@ -70,7 +70,6 @@ export function NavLinks({
           <li key={item.href}>
             <Link
               href={item.href}
-              prefetch={true}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={

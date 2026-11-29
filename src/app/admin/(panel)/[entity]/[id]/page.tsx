@@ -1,10 +1,12 @@
 import { ExternalLink } from "lucide-react";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { EntityForm } from "@/components/admin/entity-form";
 import { PageHeader } from "@/components/admin/page-header";
 import { getCategoryOptions, getRecord } from "@/lib/admin/data";
 import { ENTITIES, isEntityKey, toFormValues } from "@/lib/admin/entities";
+import AdminPanelLoading from "../../loading";
 
 export async function generateMetadata({
   params,
@@ -23,10 +25,10 @@ const PUBLIC_PATH: Partial<Record<string, string>> = {
   posts: "/id/blog/",
 };
 
-export default async function EditEntityPage({
+async function EditEntityContent({
   params,
   searchParams,
-}: PageProps<"/admin/[entity]/[id]">) {
+}: Pick<PageProps<"/admin/[entity]/[id]">, "params" | "searchParams">) {
   const [{ entity: key, id }, { saved }] = await Promise.all([
     params,
     searchParams,
@@ -72,5 +74,16 @@ export default async function EditEntityPage({
         saved={saved === "1"}
       />
     </>
+  );
+}
+
+export default function EditEntityPage({
+  params,
+  searchParams,
+}: PageProps<"/admin/[entity]/[id]">) {
+  return (
+    <Suspense fallback={<AdminPanelLoading />}>
+      <EditEntityContent params={params} searchParams={searchParams} />
+    </Suspense>
   );
 }
