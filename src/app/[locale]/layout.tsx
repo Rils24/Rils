@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations } from "next-intl/server";
+import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { MotionProvider } from "@/components/motion/motion-provider";
@@ -39,7 +39,19 @@ export default async function LocaleLayout({
   const locale = await rootLocale();
   if (!hasLocale(routing.locales, locale)) notFound();
 
-  const t = await getTranslations("Common");
+  const [t, allMessages] = await Promise.all([
+    getTranslations("Common"),
+    getMessages(),
+  ]);
+
+  // Kirim hanya namespace yang dipakai komponen client agar payload hidrasi ringan.
+  const clientMessages = {
+    Common: allMessages.Common,
+    Nav: allMessages.Nav,
+    Projects: allMessages.Projects,
+    Contact: allMessages.Contact,
+    Blog: allMessages.Blog,
+  };
 
   return (
     <html
@@ -57,10 +69,10 @@ export default async function LocaleLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem
+          enableSystem={false}
           disableTransitionOnChange
         >
-          <NextIntlClientProvider>
+          <NextIntlClientProvider messages={clientMessages}>
             <MotionProvider>
               <Navbar />
               <main id="main" className="flex-1">

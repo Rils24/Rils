@@ -1,6 +1,6 @@
 "use client";
 
-import { m } from "motion/react";
+import { useLinkStatus } from "next/link";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavItem = {
@@ -10,6 +10,39 @@ export type NavItem = {
 
 function isActive(pathname: string, href: string) {
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
+}
+
+/** Indikator loading halus di bawah link saat transisi route berlangsung >100ms. */
+function NavLinkContent({
+  label,
+  active,
+  orientation,
+}: {
+  label: string;
+  active: boolean;
+  orientation: "horizontal" | "vertical";
+}) {
+  const { pending } = useLinkStatus();
+
+  return (
+    <span className="relative inline-flex items-center gap-1.5">
+      <span className={pending ? "opacity-75" : undefined}>{label}</span>
+      <span
+        aria-hidden="true"
+        className={`link-hint size-1.5 rounded-full bg-accent ${
+          pending ? "is-pending" : ""
+        }`}
+      />
+      <span
+        aria-hidden="true"
+        className={`pointer-events-none absolute inset-x-0 rounded-full bg-accent transition-transform duration-200 ease-out ${
+          orientation === "horizontal"
+            ? "-bottom-2 h-[2px] origin-left"
+            : "-bottom-1.5 h-0.5 origin-left"
+        } ${active ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"}`}
+      />
+    </span>
+  );
 }
 
 export function NavLinks({
@@ -27,7 +60,7 @@ export function NavLinks({
     <ul
       className={
         orientation === "horizontal"
-          ? "flex items-center gap-2"
+          ? "flex items-center gap-1.5"
           : "flex flex-col gap-1"
       }
     >
@@ -37,31 +70,20 @@ export function NavLinks({
           <li key={item.href}>
             <Link
               href={item.href}
+              prefetch={true}
               onClick={onNavigate}
               aria-current={active ? "page" : undefined}
               className={
                 orientation === "horizontal"
-                  ? "relative inline-flex items-center rounded-full px-3.5 py-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase transition-colors hover:text-foreground aria-[current=page]:text-foreground"
-                  : "block rounded-xl px-3 py-3 text-base font-semibold tracking-[0.08em] text-muted uppercase transition-colors hover:text-foreground aria-[current=page]:text-foreground"
+                  ? "relative inline-flex min-h-10 cursor-pointer items-center rounded-full px-3.5 py-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase transition-colors duration-200 hover:text-foreground aria-[current=page]:text-foreground"
+                  : "flex min-h-11 cursor-pointer items-center rounded-xl px-3 py-3 text-base font-semibold tracking-[0.08em] text-muted uppercase transition-colors duration-200 hover:bg-surface-2/60 hover:text-foreground aria-[current=page]:text-foreground"
               }
             >
-              <span className="relative">
-                {item.label}
-                {active && orientation === "horizontal" && (
-                  <m.span
-                    layoutId="nav-active-underline"
-                    aria-hidden="true"
-                    transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                    className="absolute inset-x-0 -bottom-2 h-[2px] rounded-full bg-accent"
-                  />
-                )}
-                {active && orientation === "vertical" && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-1.5 h-0.5 rounded-full bg-accent"
-                  />
-                )}
-              </span>
+              <NavLinkContent
+                label={item.label}
+                active={active}
+                orientation={orientation}
+              />
             </Link>
           </li>
         );

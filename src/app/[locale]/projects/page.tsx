@@ -39,7 +39,12 @@ export default async function ProjectsPage() {
 
   return (
     <Container className="pt-32 pb-20 md:pt-40 md:pb-28">
-      <SectionHeader as="h1" title={t("title")} intro={t("intro")} />
+      <SectionHeader
+        as="h1"
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        intro={t("intro")}
+      />
       <ProjectFilter
         projects={projects.map((p) => toProjectCard(p, locale))}
         categories={usedCategories}

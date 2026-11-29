@@ -26,22 +26,22 @@ export async function Navbar() {
   ];
 
   return (
-    <header className="fixed inset-x-0 top-0 z-40 border-b border-border/70 bg-background/80 backdrop-blur-xl">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-border/75 bg-background/85 backdrop-blur-xl">
       <Container className="relative flex h-[4.5rem] items-center justify-between gap-4">
         <Link
           href="/"
-          className="group inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-[0.12em] uppercase"
+          prefetch={true}
+          className="group inline-flex cursor-pointer items-center gap-2.5 font-display text-base font-extrabold tracking-[0.12em] uppercase"
         >
           <span
             aria-hidden="true"
-            className="inline-flex size-8 items-center justify-center rounded-full bg-accent-solid/15 text-accent transition-transform duration-300 group-hover:scale-105"
+            className="inline-flex size-8 items-center justify-center rounded-full bg-accent-solid/15 text-accent ring-1 ring-accent/20 transition-transform duration-200 group-hover:scale-105"
           >
             <svg viewBox="0 0 24 24" className="size-4 fill-current">
               <path d="M12.7 2.3a1 1 0 0 0-1.5.5C9.7 6.4 6.5 8.8 6.5 13.4a5.5 5.5 0 0 0 11 0c0-3.1-1.6-6.2-4.8-11.1Zm-.7 14.2a2.4 2.4 0 0 1-2.4-2.4c0-1.5.9-2.8 2.4-4.5 1.5 1.7 2.4 3 2.4 4.5a2.4 2.4 0 0 1-2.4 2.4Z" />
             </svg>
           </span>
-          <span className="hidden sm:inline">{shortName}</span>
-          <span className="sm:hidden">{shortName}</span>
+          <span>{shortName}</span>
         </Link>
 
         <nav aria-label={t("label")} className="hidden md:block">
@@ -53,9 +53,10 @@ export async function Navbar() {
             <LocaleSwitcher />
           </div>
           <ThemeToggle />
-          <Magnetic strength={0.2}>
+          <Magnetic strength={0.18}>
             <Link
               href="/contact"
+              prefetch={true}
               className={buttonClass(
                 "primary",
                 "md",

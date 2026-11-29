@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import { getLocale, getTranslations } from "next-intl/server";
-import { PostCard } from "@/components/post-card";
+import { getFormatter, getLocale, getTranslations } from "next-intl/server";
+import { PostCard, toPostCard } from "@/components/post-card";
 import { Container } from "@/components/ui/container";
 import { SectionHeader } from "@/components/ui/section-header";
 import { getPosts } from "@/lib/data";
@@ -20,16 +20,42 @@ export async function generateMetadata(): Promise<Metadata> {
 }
 
 export default async function BlogPage() {
-  const [t, posts] = await Promise.all([getTranslations("Blog"), getPosts()]);
+  const [locale, format, t, common, posts] = await Promise.all([
+    getLocale(),
+    getFormatter(),
+    getTranslations("Blog"),
+    getTranslations("Common"),
+    getPosts(),
+  ]);
+
+  const formatDate = (date: Date) =>
+    format.dateTime(date, {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    });
+  const formatReadingTime = (minutes: number) => t("readingTime", { minutes });
+  const cards = posts.map((post) =>
+    toPostCard(post, locale, formatDate, formatReadingTime),
+  );
 
   return (
     <Container className="pt-32 pb-20 md:pt-40 md:pb-28">
-      <SectionHeader as="h1" title={t("title")} intro={t("intro")} />
-      {posts.length > 0 ? (
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post) => (
+      <SectionHeader
+        as="h1"
+        eyebrow={t("eyebrow")}
+        title={t("title")}
+        intro={t("intro")}
+      />
+      {cards.length > 0 ? (
+        <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          {cards.map((post) => (
             <li key={post.id}>
-              <PostCard post={post} headingLevel="h2" />
+              <PostCard
+                post={post}
+                placeholder={common("imageComingSoon")}
+                headingLevel="h2"
+              />
             </li>
           ))}
         </ul>

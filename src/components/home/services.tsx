@@ -57,13 +57,13 @@ export async function Services({
               return (
                 <StaggerItem
                   key={service.id}
-                  className={`group relative flex items-start gap-5 rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[0_14px_34px_-22px_rgba(0,0,0,0.65)] transition-all duration-300 ease-out hover:-translate-y-0.5 hover:border-accent-secondary/50 hover:shadow-[0_20px_44px_-20px_rgba(59,91,255,0.28)] sm:p-6 ${
+                  className={`group relative flex items-start gap-5 rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-accent-secondary/50 hover:shadow-[var(--shadow-card-hover)] sm:p-6 dark:ring-1 dark:ring-inset dark:ring-white/[0.04] ${
                     index === 0
-                      ? "md:-rotate-[0.65deg] md:hover:rotate-0"
+                      ? "md:-rotate-[0.8deg] md:hover:rotate-0"
                       : ""
                   }`}
                 >
-                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary text-white shadow-[0_10px_24px_-6px_rgba(59,91,255,0.65)] transition-transform duration-300 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105">
+                  <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary text-white shadow-[0_10px_24px_-6px_rgba(59,91,255,0.55)] transition-transform duration-250 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105">
                     <Icon
                       aria-hidden="true"
                       className="size-5"
@@ -97,8 +97,8 @@ export async function Services({
           </Stagger>
 
           {/* Kolom Kanan — Pitch Editorial "Why Hire Me" + Pill CTA */}
-          <Reveal delay={0.1} className="lg:col-span-5 lg:col-start-8">
-            <p className="mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase">
+          <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
+            <p className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
               <span
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-accent-secondary"
@@ -107,22 +107,22 @@ export async function Services({
             </p>
             <h2
               id="services-heading"
-              className="font-display text-3xl leading-[1.12] font-bold tracking-tight sm:text-4xl lg:text-[2.65rem]"
+              className="font-display text-3xl leading-[1.12] font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.65rem]"
             >
               {t("title")}
             </h2>
-            <p className="mt-5 text-base leading-relaxed text-muted">
+            <p className="mt-5 max-w-prose text-base leading-relaxed text-muted">
               {t("intro")}
             </p>
             {aboutExcerpt && (
-              <p className="mt-3 line-clamp-3 text-sm leading-relaxed text-muted/90">
+              <p className="mt-3 max-w-prose line-clamp-3 text-sm leading-relaxed text-muted/90">
                 {aboutExcerpt}
               </p>
             )}
 
             <div className="mt-8 flex flex-wrap items-center gap-3">
               {profile?.cv_url ? (
-                <Magnetic>
+                <Magnetic strength={0.2}>
                   <a
                     href={profile.cv_url}
                     download
@@ -133,17 +133,22 @@ export async function Services({
                   </a>
                 </Magnetic>
               ) : (
-                <Magnetic>
-                  <Link href="/contact" className={buttonClass("primary", "lg")}>
+                <Magnetic strength={0.2}>
+                  <Link
+                    href="/contact"
+                    prefetch={true}
+                    className={buttonClass("primary", "lg")}
+                  >
                     {hero("contact")}
                     <ArrowUpRight aria-hidden="true" className="size-4" />
                   </Link>
                 </Magnetic>
               )}
               {profile?.cv_url && (
-                <Magnetic>
+                <Magnetic strength={0.2}>
                   <Link
                     href="/contact"
+                    prefetch={true}
                     className={buttonClass("secondary", "lg")}
                   >
                     {hero("contact")}

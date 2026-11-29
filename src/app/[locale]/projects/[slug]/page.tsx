@@ -5,6 +5,7 @@ import { pageMetadata, siteUrl } from "@/lib/seo";
 import { getLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { GithubIcon } from "@/components/icons/brand";
+import { TechIcon } from "@/components/icons/tech-icons";
 import { ProjectCard, toProjectCard } from "@/components/project-card";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
@@ -39,12 +40,13 @@ export default async function ProjectPage({
   params,
 }: PageProps<"/[locale]/projects/[slug]">) {
   const { slug } = await params;
-  const [locale, t, common, project, all] = await Promise.all([
+  const [locale, t, common, project, all, profile] = await Promise.all([
     getLocale(),
     getTranslations("Project"),
     getTranslations("Common"),
     getProject(slug),
     getProjects(),
+    getProfile(),
   ]);
   if (!project) notFound();
 
@@ -57,7 +59,6 @@ export default async function ProjectPage({
     ? localized(locale, project.category.name_id, project.category.name_en)
     : null;
   const others = all.filter((p) => p.slug !== project.slug).slice(0, 3);
-  const profile = await getProfile();
   const projectSchema = {
     "@context": "https://schema.org",
     "@type": "CreativeWork",
@@ -109,13 +110,14 @@ export default async function ProjectPage({
           {category && <Meta label={t("category")}>{category}</Meta>}
           {project.tech_stack.length > 0 && (
             <Meta label={t("stack")}>
-              <ul className="flex flex-wrap gap-1.5">
+              <ul className="flex flex-wrap gap-2">
                 {project.tech_stack.map((tech) => (
                   <li
                     key={tech}
-                    className="rounded-md border border-border px-2 py-0.5 text-sm"
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-border bg-surface/90 px-2.5 py-1 text-sm font-medium text-foreground"
                   >
-                    {tech}
+                    <TechIcon name={tech} className="size-4" />
+                    <span>{tech}</span>
                   </li>
                 ))}
               </ul>

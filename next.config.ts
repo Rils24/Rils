@@ -13,7 +13,11 @@ const nextConfig: NextConfig = {
   // 2026, Next 16.4.6). Dengan false, request pertama menunggu render lengkap
   // sehingga isi + metadata langsung benar (penting untuk SEO).
   partialPrefetching: false,
+  experimental: {
+    optimizePackageImports: ["motion"],
+  },
   images: {
+    formats: ["image/avif", "image/webp"],
     // Gambar dari Supabase Storage (bucket publik `images`).
     remotePatterns: supabaseHost
       ? [

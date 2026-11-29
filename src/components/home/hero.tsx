@@ -42,7 +42,7 @@ export async function Hero({ profile }: { profile: Profile }) {
     <section
       id="hero"
       aria-labelledby="hero-name"
-      className="relative flex flex-col overflow-hidden border-b border-border pt-28 md:pt-32 lg:min-h-[88vh]"
+      className="relative flex flex-col overflow-hidden border-b border-border/80 pt-28 md:pt-32 lg:min-h-[86vh]"
     >
       <HeroTopoBg />
       <HeroParallax targetId="hero" />
@@ -55,19 +55,18 @@ export async function Hero({ profile }: { profile: Profile }) {
           {/* Kolom Kiri — Lokasi, Nama Display Utuh & Bio Singkat */}
           <div data-parallax="name" className="relative z-20 order-1 lg:pb-16">
             {location && (
-              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/80 px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur-sm motion-safe:animate-fade-up">
-                <span
+              <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-border/80 bg-surface/85 px-3.5 py-1.5 text-xs font-medium text-muted backdrop-blur-sm motion-safe:animate-fade-up dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+                <MapPin
                   aria-hidden="true"
-                  className="size-1.5 rounded-full bg-accent"
+                  className="size-3.5 shrink-0 text-accent"
                 />
-                <MapPin aria-hidden="true" className="size-3.5 text-accent" />
-                {location}
+                <span>{location}</span>
               </p>
             )}
 
             <h1
               id="hero-name"
-              className="font-display text-[clamp(2.25rem,7.2vw,3.85rem)] leading-[0.94] font-black tracking-[-0.03em] uppercase lg:text-[clamp(2.25rem,3.45vw,3.65rem)]"
+              className="font-display text-[clamp(2.35rem,7.2vw,3.9rem)] leading-[0.94] font-black tracking-[-0.03em] uppercase lg:text-[clamp(2.35rem,3.5vw,3.75rem)]"
             >
               <HeroName
                 lines={[
@@ -76,7 +75,7 @@ export async function Hero({ profile }: { profile: Profile }) {
                     ? [
                         {
                           text: rest.join(" "),
-                          className: "text-foreground/90",
+                          className: "text-foreground/92",
                         },
                       ]
                     : []),
@@ -84,19 +83,19 @@ export async function Hero({ profile }: { profile: Profile }) {
               />
             </h1>
 
-            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted motion-safe:animate-fade-up motion-safe:[animation-delay:260ms] sm:text-base">
+            <p className="mt-6 max-w-md text-sm leading-relaxed text-muted motion-safe:animate-fade-up motion-safe:[animation-delay:220ms] sm:text-base">
               {bio}
             </p>
 
             {/* Penunjuk gulir halus */}
             <a
               href="#services"
-              className="group mt-8 hidden items-center gap-2 rounded-full border border-border/70 bg-surface/60 px-4 py-1.5 text-xs font-medium tracking-[0.12em] text-muted uppercase backdrop-blur-sm transition-colors hover:border-foreground/30 hover:text-foreground motion-safe:animate-fade-up motion-safe:[animation-delay:380ms] lg:inline-flex"
+              className="group mt-8 hidden cursor-pointer items-center gap-2 rounded-full border border-border/75 bg-surface/70 px-4 py-2 text-xs font-medium tracking-[0.12em] text-muted uppercase backdrop-blur-sm transition-colors duration-200 hover:border-foreground/30 hover:text-foreground motion-safe:animate-fade-up motion-safe:[animation-delay:320ms] lg:inline-flex"
             >
               <span>{t("scrollCue")}</span>
               <ChevronDown
                 aria-hidden="true"
-                className="size-3.5 text-accent transition-transform duration-300 group-hover:translate-y-0.5"
+                className="size-3.5 text-accent transition-transform duration-200 group-hover:translate-y-0.5"
               />
             </a>
           </div>
@@ -108,7 +107,7 @@ export async function Hero({ profile }: { profile: Profile }) {
             data-parallax="photo"
             className="relative z-10 order-3 mx-auto -mb-2 w-full max-w-[21rem] self-end sm:max-w-[25rem] lg:order-2 lg:-mx-[12%] lg:w-[124%] lg:max-w-none"
           >
-            <HeroPhoto delay={0.16}>
+            <HeroPhoto delay={0.14}>
               <Image
                 src={HERO_PORTRAIT_SRC}
                 alt={profile.name}
@@ -126,7 +125,7 @@ export async function Hero({ profile }: { profile: Profile }) {
             className="relative z-20 order-2 flex flex-col items-start lg:order-3 lg:pb-16 lg:pl-2"
           >
             {roles.length > 0 && (
-              <div className="w-full motion-safe:animate-fade-up motion-safe:[animation-delay:200ms]">
+              <div className="w-full motion-safe:animate-fade-up motion-safe:[animation-delay:180ms]">
                 <HeroRoles
                   roles={roles}
                   label={t("roles")}
@@ -135,15 +134,19 @@ export async function Hero({ profile }: { profile: Profile }) {
               </div>
             )}
 
-            <div className="mt-7 flex flex-wrap items-center gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:320ms]">
-              <Magnetic>
-                <Link href="/contact" className={buttonClass("primary", "lg")}>
+            <div className="mt-7 flex flex-wrap items-center gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:280ms]">
+              <Magnetic strength={0.2}>
+                <Link
+                  href="/contact"
+                  prefetch={true}
+                  className={buttonClass("primary", "lg")}
+                >
                   {t("contact")}
                   <ArrowUpRight aria-hidden="true" className="size-4" />
                 </Link>
               </Magnetic>
               {profile.cv_url && (
-                <Magnetic>
+                <Magnetic strength={0.2}>
                   <a
                     href={profile.cv_url}
                     download

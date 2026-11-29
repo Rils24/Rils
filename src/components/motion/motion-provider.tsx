@@ -19,7 +19,7 @@ export function MotionProvider({ children }: { children: ReactNode }) {
     <LazyMotion features={loadFeatures} strict>
       <MotionConfig
         reducedMotion="user"
-        transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
       >
         <SmoothScroll />
         <CustomCursor />

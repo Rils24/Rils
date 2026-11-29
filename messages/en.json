@@ -39,14 +39,19 @@
     "label": "Tech stack and skills"
   },
   "About": {
-    "eyebrow": "About",
+    "eyebrow": "About & Tech Stack",
     "title": "About me",
-    "skills": "Skills",
+    "skills": "Skills & Tech Stack",
+    "stats": {
+      "projects": "Shipped Projects",
+      "experiences": "Client & Team Roles",
+      "skills": "Core Technologies"
+    },
     "groups": {
       "frontend": "Frontend",
       "backend": "Backend",
       "database": "Database",
-      "other": "Other"
+      "other": "Analysis & Others"
     }
   },
   "Services": {

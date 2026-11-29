@@ -6,13 +6,13 @@ import type { ReactNode } from "react";
 const EASE_OUT = [0.22, 1, 0.36, 1] as const;
 
 const item: Variants = {
-  hidden: { opacity: 0, y: 24 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.6, ease: EASE_OUT } },
+  hidden: { opacity: 0, y: 14 },
+  show: { opacity: 1, y: 0, transition: { duration: 0.42, ease: EASE_OUT } },
 };
 
-const VIEWPORT = { once: true, margin: "0px 0px -10% 0px" } as const;
+const VIEWPORT = { once: true, margin: "0px 0px -40px 0px" } as const;
 
-/** Fade + naik sedikit saat elemen masuk layar. */
+/** Fade + naik halus saat elemen masuk layar. */
 export function Reveal({
   children,
   className,
@@ -36,11 +36,11 @@ export function Reveal({
   );
 }
 
-/** <ul> yang menampilkan anak-anaknya bergantian (stagger) saat masuk layar. */
+/** <ul> yang menampilkan anak-anaknya bergantian (stagger cepat 50ms) saat masuk layar. */
 export function Stagger({
   children,
   className,
-  step = 0.1,
+  step = 0.055,
 }: {
   children: ReactNode;
   className?: string;

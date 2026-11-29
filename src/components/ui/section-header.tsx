@@ -25,7 +25,9 @@ export function SectionHeader({
 
   const eyebrowNode = eyebrow ? (
     <p
-      className={`mb-3 inline-flex items-center gap-2 rounded-full border border-border bg-surface/80 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase ${isCentered ? "mx-auto" : ""}`}
+      className={`mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-inset dark:ring-white/[0.04] ${
+        isCentered ? "mx-auto" : ""
+      }`}
     >
       <span
         aria-hidden="true"
@@ -40,11 +42,11 @@ export function SectionHeader({
   if (Heading === "h1") {
     return (
       <div className={`${layout} motion-safe:animate-fade-up`}>
-        <div className={isCentered ? "max-w-2xl" : "max-w-2xl"}>
+        <div className="max-w-2xl">
           {eyebrowNode}
           <h1
             id={id}
-            className="font-display text-4xl font-bold tracking-tight sm:text-6xl"
+            className="font-display text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl"
           >
             {title}
           </h1>
@@ -61,11 +63,11 @@ export function SectionHeader({
 
   return (
     <Reveal className={layout}>
-      <div className={isCentered ? "max-w-2xl" : "max-w-2xl"}>
+      <div className="max-w-2xl">
         {eyebrowNode}
         <Heading
           id={id}
-          className="font-display text-3xl leading-[1.1] font-bold tracking-tight sm:text-5xl"
+          className="font-display text-3xl leading-[1.12] font-bold tracking-tight text-balance sm:text-4xl lg:text-[2.75rem]"
         >
           {title}
         </Heading>

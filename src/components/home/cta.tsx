@@ -13,7 +13,7 @@ export async function Cta({ email }: { email: string | null }) {
     <section aria-labelledby="cta" className="py-20 md:py-28">
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-surface/95 px-6 py-16 text-center shadow-[0_32px_90px_-34px_rgba(0,0,0,0.8)] sm:px-14 sm:py-20">
+          <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-surface/95 px-6 py-16 text-center shadow-[var(--shadow-elevated)] sm:px-14 sm:py-20 dark:ring-1 dark:ring-inset dark:ring-white/[0.05]">
             {/* Aksen geometris sudut khas referensi (cobalt kanan atas + dot-grid + glow) */}
             <div
               aria-hidden="true"
@@ -47,7 +47,7 @@ export async function Cta({ email }: { email: string | null }) {
 
               <h2
                 id="cta"
-                className="font-display text-3xl leading-[1.12] font-bold tracking-tight sm:text-5xl"
+                className="font-display text-3xl leading-[1.12] font-bold tracking-tight text-balance sm:text-4xl lg:text-5xl"
               >
                 {t("title")}
               </h2>

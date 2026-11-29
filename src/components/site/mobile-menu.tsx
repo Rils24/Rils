@@ -27,7 +27,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
         aria-expanded={open}
         aria-controls={panelId}
         aria-label={open ? t("closeMenu") : t("openMenu")}
-        className="inline-flex size-10 items-center justify-center rounded-xl border border-border bg-surface"
+        className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/90 text-foreground transition-colors hover:border-foreground/35 hover:bg-surface-2"
       >
         {open ? (
           <X aria-hidden="true" className="size-5" />
@@ -39,7 +39,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-background px-4 pt-2 pb-6"
+        className="absolute inset-x-0 top-full border-b border-border bg-background/95 px-4 pt-3 pb-6 shadow-[var(--shadow-elevated)] backdrop-blur-xl"
       >
         <nav aria-label={t("label")}>
           <NavLinks items={items} orientation="vertical" onNavigate={close} />

@@ -48,7 +48,8 @@ export async function Footer() {
               <li key={href}>
                 <Link
                   href={href}
-                  className="text-muted transition-colors hover:text-foreground"
+                  prefetch={true}
+                  className="cursor-pointer text-muted transition-colors duration-150 hover:text-foreground"
                 >
                   {label}
                 </Link>

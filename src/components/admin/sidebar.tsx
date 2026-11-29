@@ -7,7 +7,6 @@ import {
   GraduationCap,
   LayoutDashboard,
   Mail,
-  MessageSquareQuote,
   Newspaper,
   Sparkles,
   Tags,
@@ -15,7 +14,7 @@ import {
   Wrench,
   type LucideIcon,
 } from "lucide-react";
-import Link from "next/link";
+import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 
@@ -25,6 +24,31 @@ type Item = {
   Icon: LucideIcon;
   badge?: ReactNode;
 };
+
+function SidebarLinkBody({
+  Icon,
+  label,
+  badge,
+}: {
+  Icon: LucideIcon;
+  label: string;
+  badge?: ReactNode;
+}) {
+  const { pending } = useLinkStatus();
+  return (
+    <>
+      <Icon aria-hidden="true" className="size-4 shrink-0" />
+      <span className="flex-1 truncate">{label}</span>
+      <span
+        aria-hidden="true"
+        className={`link-hint size-1.5 shrink-0 rounded-full bg-accent ${
+          pending ? "is-pending" : ""
+        }`}
+      />
+      {badge}
+    </>
+  );
+}
 
 export function AdminNav({ unreadBadge }: { unreadBadge: ReactNode }) {
   const pathname = usePathname();
@@ -47,11 +71,6 @@ export function AdminNav({ unreadBadge }: { unreadBadge: ReactNode }) {
         { href: "/admin/categories", label: "Kategori", Icon: Tags },
         { href: "/admin/posts", label: "Blog", Icon: Newspaper },
         { href: "/admin/services", label: "Layanan", Icon: Wrench },
-        {
-          href: "/admin/testimonials",
-          label: "Testimoni",
-          Icon: MessageSquareQuote,
-        },
       ],
     },
     {
@@ -79,16 +98,14 @@ export function AdminNav({ unreadBadge }: { unreadBadge: ReactNode }) {
             </p>
           )}
           <ul className="flex flex-col gap-0.5">
-            {group.items.map(({ href, label, Icon, badge }) => (
+            {groups[i].items.map(({ href, label, Icon, badge }) => (
               <li key={href}>
                 <Link
                   href={href}
                   aria-current={isActive(href) ? "page" : undefined}
-                  className="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-muted transition-colors hover:bg-surface-2 hover:text-foreground aria-[current=page]:bg-surface-2 aria-[current=page]:text-foreground"
+                  className="flex min-h-10 cursor-pointer items-center gap-3 rounded-xl px-3 py-2 text-sm font-medium text-muted transition-colors duration-150 hover:bg-surface-2 hover:text-foreground aria-[current=page]:bg-surface-2 aria-[current=page]:text-foreground"
                 >
-                  <Icon aria-hidden="true" className="size-4" />
-                  <span className="flex-1">{label}</span>
-                  {badge}
+                  <SidebarLinkBody Icon={Icon} label={label} badge={badge} />
                 </Link>
               </li>
             ))}

@@ -12,7 +12,7 @@ import { contactSchema, type ContactInput } from "@/lib/validation/contact";
 type Status = "idle" | "success" | "validation" | "rate_limited" | "server";
 
 const inputClass =
-  "w-full rounded-xl border border-border bg-background px-4 py-3 text-base transition-colors placeholder:text-muted hover:border-foreground/30 aria-[invalid=true]:border-accent";
+  "w-full rounded-xl border border-border bg-background px-4 py-3 text-base transition-colors duration-150 placeholder:text-muted hover:border-foreground/30 focus:border-accent-secondary focus:outline-none focus:ring-2 focus:ring-accent-secondary/20 aria-[invalid=true]:border-accent";
 
 export function ContactForm() {
   const t = useTranslations("Contact");
@@ -62,18 +62,19 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="relative flex flex-col gap-6 rounded-2xl border border-border bg-surface p-6 sm:p-8"
+      className="relative flex flex-col gap-6 rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] sm:p-8 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
     >
       <div>
         <label
           htmlFor={`${id}-name`}
           className="mb-2 block text-sm font-medium"
         >
-          {t("name")}
+          {t("name")} <span aria-hidden="true" className="text-accent">*</span>
         </label>
         <input
           type="text"
           autoComplete="name"
+          required
           className={inputClass}
           {...a11y("name")}
           {...register("name")}
@@ -86,12 +87,13 @@ export function ContactForm() {
           htmlFor={`${id}-email`}
           className="mb-2 block text-sm font-medium"
         >
-          {t("email")}
+          {t("email")} <span aria-hidden="true" className="text-accent">*</span>
         </label>
         <input
           type="email"
           autoComplete="email"
           inputMode="email"
+          required
           className={inputClass}
           {...a11y("email")}
           {...register("email")}
@@ -104,10 +106,12 @@ export function ContactForm() {
           htmlFor={`${id}-message`}
           className="mb-2 block text-sm font-medium"
         >
-          {t("message")}
+          {t("message")}{" "}
+          <span aria-hidden="true" className="text-accent">*</span>
         </label>
         <textarea
           rows={6}
+          required
           className={`${inputClass} resize-y`}
           {...a11y("message")}
           {...register("message")}

@@ -29,10 +29,19 @@ export default async function ContactPage() {
   return (
     <Container className="grid gap-12 pt-32 pb-20 md:pt-40 md:pb-28 lg:grid-cols-12">
       <div className="lg:col-span-5">
-        <h1 className="font-display text-4xl leading-[1.05] font-bold tracking-tight sm:text-6xl">
+        <p className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+          <span
+            aria-hidden="true"
+            className="size-1.5 rounded-full bg-accent"
+          />
+          {t("direct")}
+        </p>
+        <h1 className="font-display text-4xl leading-[1.08] font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
           {t("title")}
         </h1>
-        <p className="mt-6 text-lg text-muted">{t("intro")}</p>
+        <p className="mt-6 max-w-prose text-base leading-relaxed text-muted sm:text-lg">
+          {t("intro")}
+        </p>
 
         {(profile?.email || profile?.linkedin_url) && (
           <div className="mt-10">

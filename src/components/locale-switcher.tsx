@@ -13,7 +13,7 @@ export function LocaleSwitcher() {
   const [isPending, startTransition] = useTransition();
 
   function switchTo(next: Locale) {
-    if (next === locale) return;
+    if (next === locale || isPending) return;
     // next-intl menyimpan pilihan ini di cookie NEXT_LOCALE.
     startTransition(() => router.replace(pathname, { locale: next }));
   }
@@ -22,7 +22,10 @@ export function LocaleSwitcher() {
     <div
       role="group"
       aria-label={t("switchLanguage")}
-      className="inline-flex h-10 items-center rounded-full border border-border bg-surface/90 p-1 text-xs font-semibold tracking-wider"
+      aria-busy={isPending}
+      className={`inline-flex h-10 items-center rounded-full border border-border bg-surface/90 p-1 text-xs font-semibold tracking-wider transition-opacity ${
+        isPending ? "opacity-75" : ""
+      }`}
     >
       {routing.locales.map((l) => (
         <button
@@ -32,7 +35,7 @@ export function LocaleSwitcher() {
           aria-pressed={l === locale}
           disabled={isPending}
           onClick={() => switchTo(l)}
-          className="h-full rounded-full px-3 text-muted uppercase transition-colors hover:text-foreground aria-pressed:bg-accent-solid aria-pressed:text-accent-foreground"
+          className="h-full cursor-pointer rounded-full px-3 text-muted uppercase transition-colors duration-150 hover:text-foreground disabled:cursor-wait aria-pressed:bg-accent-solid aria-pressed:text-accent-foreground"
         >
           {l}
         </button>

@@ -39,14 +39,19 @@
     "label": "Teknologi dan keahlian"
   },
   "About": {
-    "eyebrow": "Tentang",
+    "eyebrow": "Tentang & Tech Stack",
     "title": "Tentang saya",
-    "skills": "Keahlian",
+    "skills": "Keahlian & Teknologi",
+    "stats": {
+      "projects": "Proyek Selesai",
+      "experiences": "Pengalaman Tim & Klien",
+      "skills": "Keahlian Utama"
+    },
     "groups": {
       "frontend": "Frontend",
       "backend": "Backend",
       "database": "Database",
-      "other": "Lainnya"
+      "other": "Analisis & Lainnya"
     }
   },
   "Services": {

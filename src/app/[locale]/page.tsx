@@ -8,19 +8,16 @@ import { Hero } from "@/components/home/hero";
 import { LatestPosts } from "@/components/home/latest-posts";
 import { Services } from "@/components/home/services";
 import { SkillMarquee } from "@/components/home/skill-marquee";
-import { Testimonials } from "@/components/home/testimonials";
 import { JsonLd } from "@/components/json-ld";
 import { localized } from "@/lib/content";
 import {
   getCategories,
-  getFeaturedProjects,
   getPosts,
   getProfile,
   getProjects,
   getResume,
   getServices,
   getSkills,
-  getTestimonials,
   type Education,
   type Profile,
   type Skill,
@@ -108,26 +105,23 @@ export default async function HomePage() {
     locale,
     profile,
     services,
-    featured,
     allProjects,
     categories,
     skills,
     resume,
-    testimonials,
     posts,
   ] = await Promise.all([
     getLocale(),
     getProfile(),
     getServices(),
-    getFeaturedProjects(),
     getProjects(),
     getCategories(),
     getSkills(),
     getResume(),
-    getTestimonials(),
     getPosts(),
   ]);
 
+  const featured = allProjects.filter((p) => p.featured);
   const showcaseProjects = featured.length ? featured : allProjects;
 
   return (
@@ -138,11 +132,20 @@ export default async function HomePage() {
         />
       )}
       {profile && <Hero profile={profile} />}
-      <Services services={services} profile={profile} />
       <SkillMarquee skills={skills} />
+      <Services services={services} profile={profile} />
       <FeaturedProjects projects={showcaseProjects} categories={categories} />
-      <Testimonials testimonials={testimonials} />
-      {profile && <About profile={profile} skills={skills} />}
+      {profile && (
+        <About
+          profile={profile}
+          skills={skills}
+          stats={{
+            projects: allProjects.length,
+            experiences: resume.experiences.length,
+            skills: skills.length,
+          }}
+        />
+      )}
       <Experience {...resume} />
       <LatestPosts posts={posts.slice(0, 3)} />
       <Cta email={profile?.email ?? null} />

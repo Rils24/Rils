@@ -39,12 +39,13 @@ export default async function PostPage({
   params,
 }: PageProps<"/[locale]/blog/[slug]">) {
   const { slug } = await params;
-  const [locale, format, t, common, post] = await Promise.all([
+  const [locale, format, t, common, post, profile] = await Promise.all([
     getLocale(),
     getFormatter(),
     getTranslations("Blog"),
     getTranslations("Common"),
     getPost(slug),
+    getProfile(),
   ]);
   if (!post) notFound();
 
@@ -52,7 +53,6 @@ export default async function PostPage({
   const excerpt = localized(locale, post.excerpt_id, post.excerpt_en);
   const content = localized(locale, post.content_id, post.content_en);
   const url = `${siteUrl()}/${locale}/blog/${post.slug}`;
-  const profile = await getProfile();
   const postSchema = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",

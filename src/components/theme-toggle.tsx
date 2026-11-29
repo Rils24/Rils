@@ -31,7 +31,7 @@ export function ThemeToggleButton({
       onClick={() => setTheme(isDark ? "light" : "dark")}
       aria-label={label}
       title={mounted ? (isDark ? darkLabel : lightLabel) : undefined}
-      className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface/90 text-foreground transition-colors hover:border-foreground/35 hover:bg-surface-2"
+      className="inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border bg-surface/90 text-foreground transition-all duration-150 hover:border-foreground/35 hover:bg-surface-2 active:scale-95"
     >
       <svg
         aria-hidden="true"

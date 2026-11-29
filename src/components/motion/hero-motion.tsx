@@ -34,7 +34,7 @@ export function HeroRoles({
       () => {
         intervalId = setInterval(() => {
           setIndex((i) => (i + 1) % roles.length);
-        }, 3200);
+        }, 3400);
       },
       Math.max(1200, startDelay * 1000 + 800),
     );
@@ -71,10 +71,10 @@ export function HeroRoles({
         <m.p
           key={current}
           aria-hidden="true"
-          initial={{ opacity: 0, y: 14 }}
+          initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -14 }}
-          transition={{ duration: 0.42, ease: [0.22, 1, 0.36, 1] }}
+          exit={{ opacity: 0, y: -10, transition: { duration: 0.2 } }}
+          transition={{ duration: 0.34, ease: [0.22, 1, 0.36, 1] }}
           className="font-display text-2xl leading-[1.02] font-extrabold tracking-[-0.02em] text-role-tint uppercase sm:text-3xl lg:text-[clamp(1.85rem,3vw,2.85rem)]"
         >
           <span className="block">{firstLine}</span>
@@ -86,11 +86,11 @@ export function HeroRoles({
 }
 
 /* -------------------------------------------------------------------------- */
-/* Foto: potret tanpa latar yang "keluar bingkai" — kepala melewati tepi atas */
-/* panggung, sisi bawah terpotong rapi mengikuti sudut kartu.                 */
+/* Foto: potret tanpa latar dengan tilt halus berbasis koordinat viewport     */
+/* (bebas getBoundingClientRect di pointermove agar tidak memicu reflow).     */
 /* -------------------------------------------------------------------------- */
 
-const MAX_TILT = 5; // derajat halus agar tetap elegan
+const MAX_TILT = 4.5;
 
 export function HeroPhoto({
   children,
@@ -102,9 +102,10 @@ export function HeroPhoto({
 }) {
   const tiltEnabled = usePointerEffects();
   const ref = useRef<HTMLDivElement>(null);
+  const inViewRef = useRef(true);
   const px = useMotionValue(0);
   const py = useMotionValue(0);
-  const spring = { stiffness: 140, damping: 22, mass: 0.65 };
+  const spring = { stiffness: 140, damping: 24, mass: 0.65 };
   const rotateY = useSpring(
     useTransform(px, [-1, 1], [-MAX_TILT, MAX_TILT]),
     spring,
@@ -120,25 +121,37 @@ export function HeroPhoto({
       py.set(0);
       return;
     }
+
+    const el = ref.current;
+    let observer: IntersectionObserver | undefined;
+    if (el && typeof IntersectionObserver !== "undefined") {
+      observer = new IntersectionObserver(
+        ([entry]) => {
+          inViewRef.current = Boolean(entry?.isIntersecting);
+          if (!inViewRef.current) {
+            px.set(0);
+            py.set(0);
+          }
+        },
+        { threshold: 0.05 },
+      );
+      observer.observe(el);
+    }
+
     const onMove = (e: PointerEvent) => {
-      const el = ref.current;
-      if (!el) return;
-      const rect = el.getBoundingClientRect();
-      if (rect.bottom < 0) return;
+      if (!inViewRef.current) return;
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
       const clamp = (v: number) => Math.max(-1, Math.min(1, v));
-      px.set(
-        clamp(
-          (e.clientX - (rect.left + rect.width / 2)) / (window.innerWidth / 2),
-        ),
-      );
-      py.set(
-        clamp(
-          (e.clientY - (rect.top + rect.height / 2)) / (window.innerHeight / 2),
-        ),
-      );
+      px.set(clamp((e.clientX / vw) * 2 - 1));
+      py.set(clamp((e.clientY / vh) * 2 - 1));
     };
+
     window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
+    return () => {
+      observer?.disconnect();
+      window.removeEventListener("pointermove", onMove);
+    };
   }, [tiltEnabled, px, py]);
 
   return (
@@ -153,16 +166,14 @@ export function HeroPhoto({
         }}
         className="relative aspect-[3/4]"
       >
-        {/* Cahaya lembut di belakang kepala & bahu agar rambut dan kemeja
-            gelap tetap terpisah dari latar, terutama di dark mode. */}
+        {/* Cahaya studio lembut di belakang kepala & bahu agar siluet tetap tegas */}
         <div
           aria-hidden="true"
-          className="hero-head-glow pointer-events-none absolute top-[-4%] left-1/2 aspect-square w-[95%] -translate-x-1/2 rounded-full motion-safe:animate-fade-in"
+          className="hero-head-glow pointer-events-none absolute top-[-4%] left-1/2 aspect-square w-[92%] -translate-x-1/2 rounded-full motion-safe:animate-fade-in"
           style={{ animationDelay: `${delay}s` }}
         />
 
-        {/* Potret tanpa bingkai, langsung di atas latar hero dan berdiri di
-            garis bawah section (tanpa pudar agar kemeja tetap hitam pekat). */}
+        {/* Potret tanpa bingkai, berdiri rata di garis bawah hero */}
         <div className="absolute inset-0 overflow-hidden">
           <div
             className="absolute inset-0 motion-safe:animate-mask-up motion-reduce:animate-fade-in"
@@ -176,30 +187,15 @@ export function HeroPhoto({
   );
 }
 
+/** Cahaya ambien statis berbasis CSS (tanpa loop animasi JS blur-3xl yang berat). */
 function HeroBlob() {
   return (
     <div
       aria-hidden="true"
       className="pointer-events-none absolute -inset-12 -z-10"
     >
-      <m.div
-        className="absolute -top-4 -right-4 size-3/4 rounded-full bg-[radial-gradient(circle,var(--accent-secondary)_0%,transparent_68%)] opacity-25 blur-3xl dark:opacity-35"
-        animate={{
-          x: [0, -24, 12, 0],
-          y: [0, 18, -16, 0],
-          scale: [1, 1.07, 0.96, 1],
-        }}
-        transition={{ duration: 15, repeat: Infinity, ease: "easeInOut" }}
-      />
-      <m.div
-        className="absolute -bottom-6 -left-6 size-2/3 rounded-full bg-[radial-gradient(circle,var(--accent)_0%,transparent_68%)] opacity-20 blur-3xl dark:opacity-25"
-        animate={{
-          x: [0, 22, -14, 0],
-          y: [0, -20, 14, 0],
-          scale: [1, 0.95, 1.06, 1],
-        }}
-        transition={{ duration: 18, repeat: Infinity, ease: "easeInOut" }}
-      />
+      <div className="absolute -top-4 -right-4 size-3/4 rounded-full bg-[radial-gradient(circle,var(--accent-secondary)_0%,transparent_68%)] opacity-15 blur-3xl dark:opacity-30" />
+      <div className="absolute -bottom-6 -left-6 size-2/3 rounded-full bg-[radial-gradient(circle,var(--accent)_0%,transparent_68%)] opacity-10 blur-3xl dark:opacity-20" />
     </div>
   );
 }
@@ -232,27 +228,25 @@ export function HeroParallax({ targetId }: { targetId: string }) {
           trigger: section,
           start: "top top",
           end: "bottom top",
-          scrub: 0.6,
+          scrub: 0.5,
         };
         gsap.to('[data-parallax="bg"]', {
-          y: 36,
-          ease: "none",
-          scrollTrigger,
-        });
-        gsap.to('[data-parallax="name"]', {
-          y: 44,
-          ease: "none",
-          scrollTrigger,
-        });
-        // Potret berdiri di garis bawah hero: hanya boleh turun (sisa yang
-        // melewati garis dipotong overflow section), jangan naik.
-        gsap.to('[data-parallax="photo"]', {
           y: 30,
           ease: "none",
           scrollTrigger,
         });
+        gsap.to('[data-parallax="name"]', {
+          y: 36,
+          ease: "none",
+          scrollTrigger,
+        });
+        gsap.to('[data-parallax="photo"]', {
+          y: 24,
+          ease: "none",
+          scrollTrigger,
+        });
         gsap.to('[data-parallax="role"]', {
-          y: 38,
+          y: 32,
           ease: "none",
           scrollTrigger,
         });
