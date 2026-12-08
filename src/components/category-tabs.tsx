@@ -45,7 +45,7 @@ export function CategoryTabs({
               type="button"
               aria-pressed={isSelected}
               onClick={() => onChange(option.slug)}
-              className={`group inline-flex min-h-8 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.08em] uppercase transition-all duration-200 ease-out active:scale-[0.98] ${
+              className={`group inline-flex min-h-9 cursor-pointer items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[11px] font-semibold tracking-[0.08em] uppercase transition-all duration-200 ease-out active:scale-[0.98] ${
                 isSelected
                   ? "bg-foreground text-background shadow-sm"
                   : "text-muted hover:bg-surface-2 hover:text-foreground"

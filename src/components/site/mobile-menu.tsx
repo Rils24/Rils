@@ -2,7 +2,7 @@
 
 import { Menu, X } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { LocaleSwitcher } from "@/components/locale-switcher";
 import { NavLinks, type NavItem } from "./nav-links";
 
@@ -10,11 +10,17 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
   const t = useTranslations("Nav");
   const [open, setOpen] = useState(false);
   const panelId = useId();
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        triggerRef.current?.focus();
+      }
+    };
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
   }, [open]);
@@ -22,6 +28,7 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
   return (
     <div className="lg:hidden">
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
@@ -36,10 +43,18 @@ export function MobileMenu({ items }: { items: NavItem[] }) {
         )}
       </button>
 
+      {open && (
+        <div
+          aria-hidden="true"
+          onClick={close}
+          className="fixed inset-x-0 top-[4.5rem] bottom-0 z-30 bg-black/45 backdrop-blur-[2px] motion-safe:animate-fade-in"
+        />
+      )}
+
       <div
         id={panelId}
         hidden={!open}
-        className="absolute inset-x-0 top-full border-b border-border bg-background/95 px-4 pt-3 pb-6 shadow-[var(--shadow-elevated)] backdrop-blur-xl"
+        className="absolute inset-x-0 top-full z-40 border-b border-border bg-background/95 px-4 pt-3 pb-6 shadow-[var(--shadow-elevated)] backdrop-blur-xl"
       >
         <nav aria-label={t("label")}>
           <NavLinks items={items} orientation="vertical" onNavigate={close} />

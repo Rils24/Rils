@@ -185,7 +185,7 @@ export async function Experience({
                             />
                           </span>
                           <div className="min-w-0 flex-1">
-                            <p className="inline-flex items-center rounded-full bg-accent-secondary-soft px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-accent-secondary-text uppercase tabular-nums">
+                            <p className="inline-flex items-center rounded-full bg-accent-secondary-soft px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-accent-secondary-text uppercase tabular-nums">
                               {period(edu.start_date, edu.end_date)}
                             </p>
                             <h4 className="mt-2 font-display text-base leading-snug font-bold tracking-tight sm:text-lg">
@@ -356,7 +356,7 @@ export async function Experience({
                               <h4 className="font-display text-base leading-snug font-bold tracking-tight text-foreground sm:text-[17px]">
                                 {org.name}
                               </h4>
-                              <p className="inline-flex shrink-0 items-center rounded-full bg-accent-secondary-soft px-2.5 py-0.5 text-[10px] font-semibold tracking-wider text-accent-secondary-text uppercase tabular-nums">
+                              <p className="inline-flex shrink-0 items-center rounded-full bg-accent-secondary-soft px-2.5 py-0.5 text-[11px] font-semibold tracking-wider text-accent-secondary-text uppercase tabular-nums">
                                 {period(org.start_date, org.end_date)}
                               </p>
                             </div>

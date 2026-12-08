@@ -24,10 +24,7 @@ function nameRevealEnd(name: string) {
 }
 
 export async function Hero({ profile }: { profile: Profile }) {
-  const [locale, t] = await Promise.all([
-    getLocale(),
-    getTranslations("Hero"),
-  ]);
+  const [locale, t] = await Promise.all([getLocale(), getTranslations("Hero")]);
   const roles = localized(
     locale,
     profile.role_titles_id,
@@ -55,15 +52,15 @@ export async function Hero({ profile }: { profile: Profile }) {
           {/* Kolom Kiri — Status Aktif, Lokasi, Nama Display Utuh & Bio Singkat */}
           <div data-parallax="name" className="relative z-20 order-1 lg:pb-16">
             <div className="mb-5 flex flex-wrap items-center gap-2 motion-safe:animate-fade-up">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border/85 bg-surface/90 px-3 py-1.5 text-xs font-medium text-foreground/90 backdrop-blur-sm dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+              <span className="inline-flex items-center gap-2 rounded-full border border-border/85 bg-surface/90 px-3 py-1.5 text-xs font-medium text-foreground/90 backdrop-blur-sm dark:ring-1 dark:ring-white/[0.04] dark:ring-inset">
                 <span
                   aria-hidden="true"
-                  className="size-2 rounded-full bg-[#22c55e]"
+                  className="size-2 rounded-full bg-success"
                 />
                 <span>{t("available")}</span>
               </span>
               {location && (
-                <p className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/85 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur-sm dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+                <p className="inline-flex items-center gap-1.5 rounded-full border border-border/80 bg-surface/85 px-3 py-1.5 text-xs font-medium text-muted backdrop-blur-sm dark:ring-1 dark:ring-white/[0.04] dark:ring-inset">
                   <MapPin
                     aria-hidden="true"
                     className="size-3.5 shrink-0 text-accent"
@@ -145,10 +142,7 @@ export async function Hero({ profile }: { profile: Profile }) {
 
             <div className="mt-7 flex flex-wrap items-center gap-3 motion-safe:animate-fade-up motion-safe:[animation-delay:280ms]">
               <Magnetic strength={0.2}>
-                <Link
-                  href="/contact"
-                  className={buttonClass("primary", "lg")}
-                >
+                <Link href="/contact" className={buttonClass("primary", "lg")}>
                   {t("contact")}
                   <ArrowUpRight aria-hidden="true" className="size-4" />
                 </Link>

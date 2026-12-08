@@ -102,7 +102,7 @@ export function ProjectCard({
         {(project.categoryName || project.role) && (
           <div className="flex items-center justify-between gap-2">
             {project.categoryName ? (
-              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent-secondary-soft px-2.5 py-0.5 text-[10px] font-semibold tracking-[0.12em] text-accent-secondary-text uppercase">
+              <span className="inline-flex shrink-0 items-center gap-1.5 rounded-full bg-accent-secondary-soft px-2.5 py-0.5 text-[11px] font-semibold tracking-[0.11em] text-accent-secondary-text uppercase">
                 <span
                   aria-hidden="true"
                   className="size-1.5 rounded-full bg-accent-secondary"

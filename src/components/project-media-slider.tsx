@@ -96,7 +96,7 @@ export function ProjectMediaSlider({
     }
   }
 
-  const arrowBase = compact ? "size-8" : "size-9 sm:size-10";
+  const arrowBase = compact ? "size-9" : "size-9 sm:size-10";
   const arrowIcon = compact ? "size-4" : "size-4 sm:size-[18px]";
   const arrowClass = `absolute top-1/2 z-20 inline-flex -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-black/10 bg-white/90 text-zinc-900 shadow-md backdrop-blur-md transition-all duration-200 hover:scale-105 hover:bg-white active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent dark:border-white/15 dark:bg-zinc-900/85 dark:text-zinc-100 dark:hover:bg-zinc-900 ${arrowBase}`;
 
@@ -220,7 +220,7 @@ export function ProjectMediaSlider({
                       aria-label={t("goToImage", { number: i + 1 })}
                       onClick={(e) => go(i, e)}
                       onMouseDown={(e) => e.stopPropagation()}
-                      className="inline-flex cursor-pointer items-center justify-center p-0.5 focus-visible:outline-none"
+                      className="inline-flex cursor-pointer items-center justify-center p-1 focus-visible:outline-none"
                     >
                       <span
                         className={`block h-1.5 rounded-full transition-all duration-200 ${

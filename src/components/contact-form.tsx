@@ -1,9 +1,9 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2 } from "lucide-react";
+import { AlertCircle, CheckCircle2 } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { useForm } from "react-hook-form";
 import { buttonClass } from "@/components/ui/button";
 import { sendContactMessage } from "@/lib/actions/contact";
@@ -11,18 +11,21 @@ import { contactSchema, type ContactInput } from "@/lib/validation/contact";
 
 type Status = "idle" | "success" | "validation" | "rate_limited" | "server";
 
+const FIELD_ORDER: (keyof ContactInput)[] = ["name", "email", "message"];
+
 const inputClass =
-  "w-full rounded-xl border border-border bg-background px-4 py-3 text-base transition-colors duration-150 placeholder:text-muted hover:border-foreground/30 focus:border-accent-secondary focus:outline-none focus:ring-2 focus:ring-accent-secondary/20 aria-[invalid=true]:border-accent";
+  "w-full rounded-xl border border-border bg-background px-4 py-3 text-base transition-colors duration-150 placeholder:text-muted hover:border-foreground/30 focus:border-accent-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-secondary/25 aria-[invalid=true]:border-accent";
 
 export function ContactForm() {
   const t = useTranslations("Contact");
   const id = useId();
   const [status, setStatus] = useState<Status>("idle");
+  const errorSummaryRef = useRef<HTMLDivElement>(null);
   const {
     register,
     handleSubmit,
     reset,
-    formState: { errors, isSubmitting },
+    formState: { errors, isSubmitting, submitCount },
   } = useForm<ContactInput>({
     resolver: zodResolver(contactSchema),
     defaultValues: { name: "", email: "", message: "", website: "" },
@@ -43,6 +46,17 @@ export function ContactForm() {
     }
   }
 
+  const invalidFields = FIELD_ORDER.filter((name) =>
+    Boolean(errors[name]?.message),
+  );
+  const invalidCount = invalidFields.length;
+
+  useEffect(() => {
+    if (submitCount > 0 && invalidCount > 0) {
+      errorSummaryRef.current?.focus();
+    }
+  }, [submitCount, invalidCount]);
+
   const fieldError = (name: keyof ContactInput) => {
     const key = errors[name]?.message;
     return key ? (
@@ -62,14 +76,46 @@ export function ContactForm() {
     <form
       onSubmit={handleSubmit(onSubmit)}
       noValidate
-      className="relative flex flex-col gap-6 rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] sm:p-8 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+      className="relative flex flex-col gap-6 rounded-2xl border border-border/90 bg-surface/95 p-6 shadow-[var(--shadow-card)] sm:p-8 dark:ring-1 dark:ring-white/[0.04] dark:ring-inset"
     >
+      {submitCount > 0 && invalidFields.length > 0 && (
+        <div
+          ref={errorSummaryRef}
+          role="alert"
+          tabIndex={-1}
+          aria-labelledby={`${id}-error-summary`}
+          className="rounded-xl border border-accent/40 bg-accent-solid/8 p-4 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+        >
+          <p
+            id={`${id}-error-summary`}
+            className="flex items-center gap-2 text-sm font-semibold text-accent-text"
+          >
+            <AlertCircle aria-hidden="true" className="size-4 shrink-0" />
+            {t("errors.validation")}
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-6 text-sm">
+            {invalidFields.map((name) => (
+              <li key={name}>
+                <a
+                  href={`#${id}-${name}`}
+                  className="text-foreground underline underline-offset-4 hover:text-accent-text"
+                >
+                  {t(`errors.${errors[name]?.message}` as "errors.validation")}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
       <div>
         <label
           htmlFor={`${id}-name`}
           className="mb-2 block text-sm font-medium"
         >
-          {t("name")} <span aria-hidden="true" className="text-accent">*</span>
+          {t("name")}{" "}
+          <span aria-hidden="true" className="text-accent">
+            *
+          </span>
         </label>
         <input
           type="text"
@@ -87,7 +133,10 @@ export function ContactForm() {
           htmlFor={`${id}-email`}
           className="mb-2 block text-sm font-medium"
         >
-          {t("email")} <span aria-hidden="true" className="text-accent">*</span>
+          {t("email")}{" "}
+          <span aria-hidden="true" className="text-accent">
+            *
+          </span>
         </label>
         <input
           type="email"
@@ -107,7 +156,9 @@ export function ContactForm() {
           className="mb-2 block text-sm font-medium"
         >
           {t("message")}{" "}
-          <span aria-hidden="true" className="text-accent">*</span>
+          <span aria-hidden="true" className="text-accent">
+            *
+          </span>
         </label>
         <textarea
           rows={6}
@@ -145,10 +196,10 @@ export function ContactForm() {
 
         <div role="status" aria-live="polite" className="text-sm">
           {status === "success" && (
-            <p className="flex items-center gap-2">
+            <p className="flex items-center gap-2 font-medium text-foreground">
               <CheckCircle2
                 aria-hidden="true"
-                className="size-4 shrink-0 text-accent"
+                className="size-4 shrink-0 text-success"
               />
               {t("success")}
             </p>

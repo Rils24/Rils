@@ -26,6 +26,7 @@
   --accent-secondary: #2563eb;
   --accent-secondary-soft: rgba(37, 99, 235, 0.09);
   --accent-secondary-text: #1d4ed8;
+  --success: #15803d;
   --role-tint: #52525b;
   --shadow-card: 0 8px 24px -16px rgba(9, 9, 11, 0.09);
   --shadow-card-hover: 0 18px 36px -18px rgba(9, 9, 11, 0.14);
@@ -47,6 +48,7 @@
   --accent-secondary: #2563eb;
   --accent-secondary-soft: rgba(37, 99, 235, 0.14);
   --accent-secondary-text: #60a5fa;
+  --success: #22c55e;
   --role-tint: #94a3b8;
   --shadow-card: 0 12px 28px -18px rgba(0, 0, 0, 0.68);
   --shadow-card-hover: 0 22px 46px -20px rgba(0, 0, 0, 0.85);
@@ -68,6 +70,7 @@
   --color-accent-secondary: var(--accent-secondary);
   --color-accent-secondary-soft: var(--accent-secondary-soft);
   --color-accent-secondary-text: var(--accent-secondary-text);
+  --color-success: var(--success);
   --color-role-tint: var(--role-tint);
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-outfit);
@@ -162,7 +165,8 @@
   will-change: transform;
   animation: marquee-scroll 48s linear infinite;
 }
-.group:hover .marquee {
+.group:hover .marquee,
+.group:focus-within .marquee {
   animation-play-state: paused;
 }
 

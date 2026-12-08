@@ -10,7 +10,7 @@ import { Reveal } from "@/components/motion/reveal";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
-import { localized } from "@/lib/content";
+import { cvLinkProps, localized } from "@/lib/content";
 import type { Profile } from "@/lib/data";
 import { CopyEmailRow } from "./copy-email-row";
 
@@ -72,7 +72,7 @@ export async function Cta({
                     <span className="inline-flex items-center gap-1.5 rounded-full border border-border/90 bg-surface-2/80 px-2.5 py-0.5 text-[11px] font-medium text-foreground/85">
                       <span
                         aria-hidden="true"
-                        className="size-1.5 rounded-full bg-accent"
+                        className="size-1.5 rounded-full bg-success"
                       />
                       {hero("available")}
                     </span>
@@ -155,8 +155,7 @@ export async function Cta({
 
                   {profile?.cv_url && (
                     <a
-                      href={profile.cv_url}
-                      download
+                      {...cvLinkProps(profile.cv_url, profile.name)}
                       className={buttonClass("secondary", "lg", "w-full gap-2")}
                     >
                       <Download aria-hidden="true" className="size-4" />
