@@ -73,7 +73,12 @@
     "role": "Role",
     "problem": "Problem",
     "solution": "Solution",
-    "showMore": "Show {count} more {count, plural, one {project} other {projects}}"
+    "showMore": "Show {count} more {count, plural, one {project} other {projects}}",
+    "gallery": "Gallery",
+    "galleryImage": "Image {number} of {title}",
+    "prevImage": "Previous image",
+    "nextImage": "Next image",
+    "goToImage": "Go to image {number}"
   },
   "Project": {
     "back": "All projects",

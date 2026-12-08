@@ -73,7 +73,12 @@
     "role": "Peran",
     "problem": "Masalah",
     "solution": "Solusi",
-    "showMore": "Tampilkan {count} proyek lagi"
+    "showMore": "Tampilkan {count} proyek lagi",
+    "gallery": "Galeri",
+    "galleryImage": "Gambar {number} dari {title}",
+    "prevImage": "Gambar sebelumnya",
+    "nextImage": "Gambar berikutnya",
+    "goToImage": "Lihat gambar {number}"
   },
   "Project": {
     "back": "Semua proyek",

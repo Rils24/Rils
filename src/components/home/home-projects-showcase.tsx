@@ -3,16 +3,11 @@
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
 import { CategoryTabs, countByCategory } from "@/components/category-tabs";
-import {
-  ProjectCard,
-  ProjectCaseRow,
-  type ProjectCardData,
-} from "@/components/project-card";
+import { ProjectCard, type ProjectCardData } from "@/components/project-card";
 
 /**
- * Home hanya memamerkan beberapa proyek teratas agar section tidak memanjang
- * seiring bertambahnya portofolio: 1 baris studi kasus besar + 2 kartu.
- * Daftar lengkap ada di /projects.
+ * Home menampilkan maksimal 3 proyek teratas dalam satu baris 3-kolom yang
+ * ringkas dan seimbang. Daftar lengkap tersedia di /projects.
  */
 const HOME_LIMIT = 3;
 
@@ -37,7 +32,6 @@ export function HomeProjectsShowcase({
       ).slice(0, HOME_LIMIT),
     [active, projects],
   );
-  const [lead, ...rest] = visible;
   const placeholder = common("imageComingSoon");
 
   return (
@@ -53,22 +47,17 @@ export function HomeProjectsShowcase({
         />
       )}
 
-      {lead ? (
-        <div
+      {visible.length > 0 ? (
+        <ul
           key={active ?? "all"}
-          className="flex flex-col gap-12 motion-safe:animate-fade-up md:gap-16"
+          className="grid gap-5 motion-safe:animate-fade-up sm:grid-cols-2 lg:grid-cols-3"
         >
-          <ProjectCaseRow project={lead} index={0} placeholder={placeholder} />
-          {rest.length > 0 && (
-            <ul className="grid gap-5 md:grid-cols-2">
-              {rest.map((project) => (
-                <li key={project.slug}>
-                  <ProjectCard project={project} placeholder={placeholder} />
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
+          {visible.map((project) => (
+            <li key={project.slug}>
+              <ProjectCard project={project} placeholder={placeholder} />
+            </li>
+          ))}
+        </ul>
       ) : (
         <p className="py-12 text-center text-muted">{t("empty")}</p>
       )}

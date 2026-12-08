@@ -12,7 +12,7 @@ import {
   projectView,
 } from "@/components/project-detail";
 import { Container } from "@/components/ui/container";
-import { CoverImage } from "@/components/ui/cover-image";
+import { ProjectMediaSlider } from "@/components/project-media-slider";
 import { Link } from "@/i18n/navigation";
 import { localized } from "@/lib/content";
 import { getProfile, getProject, getProjects } from "@/lib/data";
@@ -101,12 +101,17 @@ export default async function ProjectPage({
           <ProjectMeta view={view} />
         </div>
 
-        <div className="relative mt-12 aspect-[16/9] overflow-hidden rounded-2xl border border-border">
-          <CoverImage
-            src={project.thumbnail_url}
-            alt={title}
+        <div className="mt-12">
+          <ProjectMediaSlider
+            key={project.slug}
+            thumbnailUrl={project.thumbnail_url}
+            gallery={project.gallery}
+            title={title}
             placeholder={common("imageComingSoon")}
             sizes="(min-width: 1248px) 1200px, 100vw"
+            aspectClass="aspect-[16/9]"
+            frameClassName="rounded-2xl border border-border bg-surface"
+            controlsPlacement="below"
             priority
           />
         </div>

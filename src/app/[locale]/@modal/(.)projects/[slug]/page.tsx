@@ -9,7 +9,7 @@ import {
   projectView,
 } from "@/components/project-detail";
 import { ProjectModalToolbar } from "@/components/project-modal";
-import { CoverImage } from "@/components/ui/cover-image";
+import { ProjectMediaSlider } from "@/components/project-media-slider";
 import { getPathname, Link } from "@/i18n/navigation";
 import { localized } from "@/lib/content";
 import { getProject, getProjects } from "@/lib/data";
@@ -80,14 +80,17 @@ export default async function ProjectModalPage({
       />
 
       <article className="px-5 pt-6 pb-10 sm:px-10 sm:pt-8 sm:pb-12">
-        <div className="relative aspect-[16/9] overflow-hidden rounded-2xl border border-border">
-          <CoverImage
-            src={project.thumbnail_url}
-            alt={view.title}
-            placeholder={placeholder}
-            sizes="(min-width: 960px) 816px, 100vw"
-          />
-        </div>
+        <ProjectMediaSlider
+          key={project.slug}
+          thumbnailUrl={project.thumbnail_url}
+          gallery={project.gallery}
+          title={view.title}
+          placeholder={placeholder}
+          sizes="(min-width: 960px) 816px, 100vw"
+          aspectClass="aspect-[16/9]"
+          frameClassName="rounded-2xl border border-border bg-surface"
+          controlsPlacement="below"
+        />
 
         <header className="mt-8">
           {view.category && (

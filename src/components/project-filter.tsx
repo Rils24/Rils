@@ -47,7 +47,7 @@ export function ProjectFilter({
         <>
           <ul
             key={active ?? "all"}
-            className="grid gap-5 motion-safe:animate-fade-up md:grid-cols-2 lg:grid-cols-3"
+            className="grid gap-5 motion-safe:animate-fade-up sm:grid-cols-2 lg:grid-cols-3"
           >
             {visible.slice(0, limit).map((project) => (
               <li key={project.slug}>

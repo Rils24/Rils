@@ -41,7 +41,7 @@ export async function FeaturedProjects({
     <section
       id="projects"
       aria-labelledby="featured"
-      className="py-20 md:py-28"
+      className="border-t border-border/75 py-20 md:py-28"
     >
       <Container>
         <SectionHeader
@@ -57,7 +57,7 @@ export async function FeaturedProjects({
           categories={usedCategories}
         />
 
-        <div className="mt-12 flex justify-center">
+        <div className="mt-10 flex justify-center">
           <Magnetic strength={0.2}>
             <Link
               href="/projects"
