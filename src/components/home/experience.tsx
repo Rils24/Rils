@@ -45,7 +45,7 @@ export async function Experience({
     <section
       id="experience"
       aria-labelledby="experience-heading"
-      className="border-t border-border/75 py-20 md:py-28"
+      className="border-t border-border/75 py-12 md:py-16"
     >
       <Container>
         <SectionHeader
@@ -142,7 +142,7 @@ export async function Experience({
           organizations.length > 0) && (
           <div
             id="education"
-            className="mt-12 grid items-stretch gap-5 lg:grid-cols-12"
+            className="mt-8 grid items-stretch gap-5 lg:grid-cols-12"
           >
             {(educations.length > 0 || certifications.length > 0) && (
               <Reveal

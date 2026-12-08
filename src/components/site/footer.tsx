@@ -23,7 +23,7 @@ export async function Footer() {
             href="/"
             className="group inline-flex items-center gap-2.5 font-display text-base font-extrabold tracking-[0.12em] uppercase"
           >
-            <BrandMark className="size-7" />
+            <BrandMark className="h-7" />
             {shortName}
           </Link>
           <p className="mt-2.5 max-w-sm text-sm text-muted">{t("tagline")}</p>

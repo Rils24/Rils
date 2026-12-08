@@ -1,35 +1,33 @@
+import Image from "next/image";
 import type { SVGProps } from "react";
 
 // Ikon brand & monogram personal Syahril Aprialsyah.
 
 /**
- * Monogram geometris personal `S.` (Syahril) dengan aksen titik coral di sudut
- * kanan bawah. Desain tegas, minimal, dan langsung terbaca di ukuran kecil.
+ * Logo monogram personal `S` Syahril tanpa latar (transparan): otomatis
+ * hitam di mode terang dan putih di mode gelap agar selalu kontras.
  */
 export function BrandMark({
-  className = "size-8",
+  className = "h-8",
+  priority = false,
 }: {
   className?: string;
+  priority?: boolean;
 }) {
   return (
     <span
       aria-hidden="true"
-      className={`inline-flex shrink-0 items-center justify-center rounded-lg bg-foreground text-background shadow-xs transition-transform duration-200 group-hover:scale-105 ${className}`}
+      className={`inline-flex shrink-0 items-center transition-transform duration-200 group-hover:scale-105 ${className}`}
     >
-      <svg viewBox="0 0 32 32" fill="none" className="size-[72%]">
-        <path
-          d="M19.6 11.4H12.7C11.9 11.4 11.4 11.9 11.4 12.6C11.4 13.3 11.9 13.7 13 13.9L17.1 14.6C19.5 15 20.9 16.4 20.9 18.7C20.9 21.4 18.9 23.2 15.8 23.2H9.2V20.1H15.6C17 20.1 17.7 19.5 17.7 18.7C17.7 17.9 17.1 17.4 15.9 17.2L11.8 16.5C9.5 16.1 8.1 14.7 8.1 12.5C8.1 9.9 10 8.4 12.9 8.4H19.6V11.4Z"
-          fill="currentColor"
-        />
-        <rect
-          x="21.6"
-          y="19.7"
-          width="3.4"
-          height="3.4"
-          rx="0.9"
-          fill="var(--accent)"
-        />
-      </svg>
+      <Image
+        src="/images/logo-mark.png"
+        alt=""
+        width={360}
+        height={209}
+        priority={priority}
+        sizes="72px"
+        className="h-full w-auto object-contain invert dark:invert-0"
+      />
     </span>
   );
 }

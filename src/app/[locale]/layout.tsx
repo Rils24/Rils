@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { MotionProvider } from "@/components/motion/motion-provider";
 import { InlineScript } from "@/components/inline-script";
+import { BackToTop } from "@/components/site/back-to-top";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -82,6 +83,7 @@ export default async function LocaleLayout({
                 {children}
               </main>
               <Footer />
+              <BackToTop />
               {/* Pop-up studi kasus (route `@modal/(.)projects/[slug]`). */}
               {modal}
             </MotionProvider>

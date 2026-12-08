@@ -35,7 +35,7 @@ export async function Navbar() {
           href="/"
           className="group inline-flex cursor-pointer items-center gap-2.5 font-display text-base font-extrabold tracking-[0.12em] uppercase"
         >
-          <BrandMark className="size-8" />
+          <BrandMark className="h-8" priority />
           <span>{shortName}</span>
         </Link>
 

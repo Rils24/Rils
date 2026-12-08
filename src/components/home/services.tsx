@@ -45,7 +45,7 @@ export async function Services({
     <section
       id="services"
       aria-labelledby="services-heading"
-      className="relative py-20 md:py-28"
+      className="relative py-12 md:py-16"
     >
       <Container>
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
@@ -57,10 +57,8 @@ export async function Services({
               return (
                 <StaggerItem
                   key={service.id}
-                  className={`group relative flex items-start gap-5 rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[var(--shadow-card-hover)] sm:p-6 dark:ring-1 dark:ring-inset dark:ring-white/[0.04] ${
-                    index === 0
-                      ? "md:-rotate-[0.8deg] md:hover:rotate-0"
-                      : ""
+                  className={`group relative flex items-start gap-5 rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-all duration-250 ease-out hover:-translate-y-0.5 hover:border-foreground/25 hover:shadow-[var(--shadow-card-hover)] sm:p-6 dark:ring-1 dark:ring-white/[0.04] dark:ring-inset ${
+                    index === 0 ? "md:-rotate-[0.8deg] md:hover:rotate-0" : ""
                   }`}
                 >
                   <span className="inline-flex size-12 shrink-0 items-center justify-center rounded-xl bg-accent-secondary text-white shadow-sm transition-transform duration-250 ease-out motion-safe:group-hover:-translate-y-0.5 motion-safe:group-hover:scale-105">
@@ -98,7 +96,7 @@ export async function Services({
 
           {/* Kolom Kanan — Pitch Editorial "Why Hire Me" + Pill CTA */}
           <Reveal delay={0.08} className="lg:col-span-5 lg:col-start-8">
-            <p className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+            <p className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-white/[0.04] dark:ring-inset">
               <span
                 aria-hidden="true"
                 className="size-1.5 rounded-full bg-accent-secondary"
@@ -115,7 +113,7 @@ export async function Services({
               {t("intro")}
             </p>
             {aboutExcerpt && (
-              <p className="mt-3 max-w-prose line-clamp-3 text-sm leading-relaxed text-muted/90">
+              <p className="mt-3 line-clamp-3 max-w-prose text-sm leading-relaxed text-muted/90">
                 {aboutExcerpt}
               </p>
             )}

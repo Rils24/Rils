@@ -10,10 +10,13 @@ export async function Cta({ email }: { email: string | null }) {
   const t = await getTranslations("Cta");
 
   return (
-    <section aria-labelledby="cta" className="py-20 md:py-28">
+    <section
+      aria-labelledby="cta"
+      className="border-t border-border/75 py-12 md:py-16"
+    >
       <Container>
         <Reveal>
-          <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-surface/95 px-6 py-16 text-center shadow-[var(--shadow-elevated)] sm:px-14 sm:py-20 dark:ring-1 dark:ring-inset dark:ring-white/[0.05]">
+          <div className="relative overflow-hidden rounded-3xl border border-border/90 bg-surface/95 px-6 py-12 text-center shadow-[var(--shadow-elevated)] sm:px-14 sm:py-16 dark:ring-1 dark:ring-white/[0.05] dark:ring-inset">
             {/* Aksen geometris sudut tegas ala referensi (tanpa neon blur blob) */}
             <div
               aria-hidden="true"

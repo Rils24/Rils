@@ -61,11 +61,11 @@ export async function About({
     <section
       id="about"
       aria-labelledby="about-heading"
-      className="border-t border-border/75 py-20 md:py-28"
+      className="border-t border-border/75 py-12 md:py-16"
     >
       <Container className="grid gap-12 lg:grid-cols-12 lg:items-start">
         <Reveal className="lg:col-span-5">
-          <p className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-inset dark:ring-white/[0.04]">
+          <p className="mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-white/[0.04] dark:ring-inset">
             <span
               aria-hidden="true"
               className="size-1.5 rounded-full bg-accent-secondary"
@@ -90,9 +90,9 @@ export async function About({
               {metricItems.map((metric) => (
                 <div
                   key={metric.label}
-                  className="rounded-2xl border border-border/90 bg-surface/95 p-4 shadow-[var(--shadow-card)] dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+                  className="rounded-2xl border border-border/90 bg-surface/95 p-4 shadow-[var(--shadow-card)] dark:ring-1 dark:ring-white/[0.04] dark:ring-inset"
                 >
-                  <dt className="text-[11px] font-medium leading-snug text-muted">
+                  <dt className="text-[11px] leading-snug font-medium text-muted">
                     {metric.label}
                   </dt>
                   <dd className="mt-1.5 font-display text-2xl font-extrabold tracking-tight text-foreground tabular-nums sm:text-3xl">
@@ -141,7 +141,7 @@ export async function About({
               return (
                 <StaggerItem
                   key={group}
-                  className="flex h-full flex-col rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-foreground/25 dark:ring-1 dark:ring-inset dark:ring-white/[0.04]"
+                  className="flex h-full flex-col rounded-2xl border border-border/90 bg-surface/95 p-5 shadow-[var(--shadow-card)] transition-colors duration-200 hover:border-foreground/25 dark:ring-1 dark:ring-white/[0.04] dark:ring-inset"
                 >
                   <div className="flex items-center justify-between gap-2">
                     <div className="flex items-center gap-2.5">

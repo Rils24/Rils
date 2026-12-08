@@ -41,7 +41,7 @@ export async function FeaturedProjects({
     <section
       id="projects"
       aria-labelledby="featured"
-      className="border-t border-border/75 py-20 md:py-28"
+      className="border-t border-border/75 py-12 md:py-16"
     >
       <Container>
         <SectionHeader

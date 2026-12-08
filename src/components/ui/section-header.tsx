@@ -20,12 +20,12 @@ export function SectionHeader({
 }) {
   const isCentered = align === "center";
   const layout = isCentered
-    ? "mb-12 flex flex-col items-center text-center md:mb-14"
-    : "mb-10 flex flex-col gap-4 md:mb-14 md:flex-row md:items-end md:justify-between";
+    ? "mb-8 flex flex-col items-center text-center md:mb-10"
+    : "mb-8 flex flex-col gap-4 md:mb-10 md:flex-row md:items-end md:justify-between";
 
   const eyebrowNode = eyebrow ? (
     <p
-      className={`mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-inset dark:ring-white/[0.04] ${
+      className={`mb-3.5 inline-flex items-center gap-2 rounded-full border border-border/90 bg-surface/90 px-3.5 py-1 text-xs font-semibold tracking-[0.16em] text-accent-secondary-text uppercase dark:ring-1 dark:ring-white/[0.04] dark:ring-inset ${
         isCentered ? "mx-auto" : ""
       }`}
     >
