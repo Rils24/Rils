@@ -10,7 +10,7 @@ import {
 import { Magnetic } from "@/components/motion/magnetic";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { localized } from "@/lib/content";
+import { cvLinkProps, localized } from "@/lib/content";
 import type { Profile } from "@/lib/data";
 import { HeroName, LETTER_STEP, NAME_START } from "./hero-name";
 import { HeroTopoBg } from "./hero-topo-bg";
@@ -156,8 +156,7 @@ export async function Hero({ profile }: { profile: Profile }) {
               {profile.cv_url && (
                 <Magnetic strength={0.2}>
                   <a
-                    href={profile.cv_url}
-                    download
+                    {...cvLinkProps(profile.cv_url, profile.name)}
                     className={buttonClass("secondary", "lg")}
                   >
                     <Download aria-hidden="true" className="size-4" />

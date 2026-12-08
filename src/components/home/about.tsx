@@ -15,7 +15,7 @@ import { SocialLinks } from "@/components/site/social-links";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Link } from "@/i18n/navigation";
-import { localized } from "@/lib/content";
+import { cvLinkProps, localized } from "@/lib/content";
 import type { Profile, Skill } from "@/lib/data";
 
 const GROUPS = ["frontend", "backend", "database", "other"] as const;
@@ -107,8 +107,7 @@ export async function About({
             {profile.cv_url ? (
               <Magnetic strength={0.2}>
                 <a
-                  href={profile.cv_url}
-                  download
+                  {...cvLinkProps(profile.cv_url, profile.name)}
                   className={buttonClass("primary", "lg")}
                 >
                   <Download aria-hidden="true" className="size-4" />

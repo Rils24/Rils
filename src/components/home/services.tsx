@@ -13,7 +13,7 @@ import { Magnetic } from "@/components/motion/magnetic";
 import { Reveal, Stagger, StaggerItem } from "@/components/motion/reveal";
 import { buttonClass } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
-import { localized } from "@/lib/content";
+import { cvLinkProps, localized } from "@/lib/content";
 import type { Profile, Service } from "@/lib/data";
 
 /** Nilai kolom `services.icon` → ikon. Nilai lain memakai ikon default. */
@@ -124,8 +124,7 @@ export async function Services({
               {profile?.cv_url ? (
                 <Magnetic strength={0.2}>
                   <a
-                    href={profile.cv_url}
-                    download
+                    {...cvLinkProps(profile.cv_url, profile.name)}
                     className={buttonClass("primary", "lg")}
                   >
                     <Download aria-hidden="true" className="size-4" />

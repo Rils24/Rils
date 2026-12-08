@@ -20,3 +20,20 @@ export function localized<T>(
 ): T {
   return locale === "en" && isFilled(enValue) ? (enValue as T) : idValue;
 }
+
+/**
+ * Atribut link "Unduh CV". File CV ada di domain Supabase, dan browser
+ * mengabaikan atribut `download` untuk file lintas domain: PDF terbuka di tab
+ * yang sama dan pengunjung meninggalkan website. Untuk file Supabase Storage,
+ * `?download=<nama>` membuat server mengirim `Content-Disposition: attachment`
+ * sehingga file langsung terunduh. URL lain dibuka di tab baru.
+ */
+export function cvLinkProps(url: string, ownerName: string) {
+  const fileName = `CV-${ownerName.trim().replace(/[^\p{L}\p{N}]+/gu, "-")}.pdf`;
+  if (url.includes("/storage/v1/object/public/")) {
+    const href = new URL(url);
+    href.searchParams.set("download", fileName);
+    return { href: href.toString(), download: fileName };
+  }
+  return { href: url, target: "_blank", rel: "noopener noreferrer" };
+}
