@@ -15,8 +15,8 @@ export function LocaleSwitcher() {
 
   function switchTo(next: Locale) {
     if (next === locale || isPending) return;
-    // /id → /en melewati root layout `[locale]`, jadi selalu full page load;
-    // simpan posisi baca agar halaman baru kembali ke tempat yang sama.
+    // Biasanya navigasi klien (posisi tetap karena scroll: false). Bila
+    // menjadi full page load, posisi baca dipulihkan dari catatan ini.
     saveLocaleScroll();
     // next-intl menyimpan pilihan ini di cookie NEXT_LOCALE.
     startTransition(() =>

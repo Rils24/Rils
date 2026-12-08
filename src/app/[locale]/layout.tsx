@@ -4,6 +4,7 @@ import { getMessages, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
 import { locale as rootLocale } from "next/root-params";
 import { MotionProvider } from "@/components/motion/motion-provider";
+import { InlineScript } from "@/components/inline-script";
 import { Footer } from "@/components/site/footer";
 import { Navbar } from "@/components/site/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
@@ -89,9 +90,7 @@ export default async function LocaleLayout({
           </NextIntlClientProvider>
         </ThemeProvider>
         {/* Kembalikan posisi baca setelah ganti bahasa (lihat lib/locale-scroll). */}
-        <script
-          dangerouslySetInnerHTML={{ __html: restoreLocaleScrollScript }}
-        />
+        <InlineScript code={restoreLocaleScrollScript} />
       </body>
     </html>
   );

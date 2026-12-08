@@ -1,12 +1,12 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { CheckCircle2 } from "lucide-react";
+import { CheckCircle2, Languages } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { FormProvider, useForm, type Resolver } from "react-hook-form";
 import { buttonClass } from "@/components/ui/button";
-import { saveRecord } from "@/lib/admin/actions";
+import { saveRecord, translateRecord } from "@/lib/admin/actions";
 import { ENTITIES, entitySchema, type EntityKey } from "@/lib/admin/entities";
 import { FieldInput } from "./fields";
 
@@ -41,6 +41,7 @@ export function EntityForm({
     defaultValues: initialValues,
     mode: "onBlur",
   });
+  const [translating, setTranslating] = useState(false);
   const { errors, isSubmitting, isDirty } = form.formState;
   const hasBilingual = entity.fields.some((f) => f.bilingual);
   const langHasError = (l: Lang) =>
@@ -61,12 +62,38 @@ export function EntityForm({
       router.replace(`/admin/${entityKey}/${result.id}?saved=1`);
       return;
     }
-    form.reset(form.getValues());
+    form.reset({ ...form.getValues(), ...result.translated });
+    const count = Object.keys(result.translated).length;
+    setStatus(
+      result.warning
+        ? { ok: false, text: `Tersimpan. ${result.warning}` }
+        : {
+            ok: true,
+            text:
+              count > 0
+                ? `Tersimpan. ${count} kolom versi Inggris diterjemahkan otomatis.`
+                : "Tersimpan. Halaman publik sudah diperbarui.",
+          },
+    );
+    router.refresh();
+  }
+
+  async function translateAll() {
+    setTranslating(true);
+    setStatus(null);
+    const result = await translateRecord(entityKey, form.getValues());
+    setTranslating(false);
+    if (!result.ok) {
+      setStatus({ ok: false, text: result.error });
+      return;
+    }
+    for (const [name, value] of Object.entries(result.translated)) {
+      form.setValue(name, value, { shouldDirty: true, shouldValidate: true });
+    }
     setStatus({
       ok: true,
-      text: "Tersimpan. Halaman publik sudah diperbarui.",
+      text: "Versi Inggris diisi dari versi Indonesia. Periksa lalu simpan.",
     });
-    router.refresh();
   }
 
   function onInvalid(errs: typeof errors) {
@@ -112,9 +139,20 @@ export function EntityForm({
             </div>
             <p className="text-xs text-muted">
               {lang === "en"
-                ? "Versi Inggris boleh kosong; website akan menampilkan versi Indonesia."
-                : "Kolom bertanda * wajib diisi."}
+                ? "Kosong atau tidak diubah → diterjemahkan otomatis dari versi Indonesia saat disimpan."
+                : "Kolom bertanda * wajib diisi. Versi Inggris diterjemahkan otomatis."}
             </p>
+            {lang === "en" && (
+              <button
+                type="button"
+                onClick={translateAll}
+                disabled={translating || isSubmitting}
+                className={buttonClass("secondary", "md", "ml-auto shrink-0")}
+              >
+                <Languages aria-hidden="true" className="size-4" />
+                {translating ? "Menerjemahkan…" : "Terjemahkan dari Indonesia"}
+              </button>
+            )}
           </div>
         )}
 

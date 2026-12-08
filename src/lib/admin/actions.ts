@@ -5,10 +5,17 @@ import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import { requireAdmin } from "@/lib/admin/auth";
 import { ENTITIES, entitySchema, type EntityKey } from "@/lib/admin/entities";
+import { translateValues } from "@/lib/admin/translate";
 import { createClient } from "@/lib/supabase/server";
 
 export type SaveResult =
-  | { ok: true; id: string }
+  | {
+      ok: true;
+      id: string;
+      /** Kolom _en yang diisi terjemahan otomatis (untuk memperbarui form). */
+      translated: Record<string, string | string[]>;
+      warning?: string;
+    }
   | { ok: false; error: string; fieldErrors?: Record<string, string> };
 
 export type ActionResult = { ok: true } | { ok: false; error: string };
@@ -29,6 +36,92 @@ function dbError(error: { code?: string; message: string }) {
 
 function refreshPublicPages(key: EntityKey) {
   for (const tag of ENTITIES[key].tags) updateTag(tag);
+}
+
+/* -------------------------------------------------------------------------- */
+/* Terjemahan otomatis                                                        */
+/* -------------------------------------------------------------------------- */
+
+type Bilingual = string | string[];
+
+function isEmpty(v: unknown): boolean {
+  return (
+    v === null ||
+    v === undefined ||
+    v === "" ||
+    (Array.isArray(v) && v.length === 0)
+  );
+}
+
+function same(a: unknown, b: unknown) {
+  return JSON.stringify(a ?? null) === JSON.stringify(b ?? null);
+}
+
+function bilingualFields(key: EntityKey) {
+  return ENTITIES[key].fields.filter((f) => f.bilingual).map((f) => f.name);
+}
+
+/** Terjemahkan `<name>_id` untuk setiap nama; hasil berupa `{ <name>_en: … }`. */
+async function translateFields(
+  names: string[],
+  values: Record<string, unknown>,
+): Promise<Record<string, Bilingual>> {
+  if (names.length === 0) return {};
+  const sources = names.map((n) => values[`${n}_id`] as Bilingual);
+  const results = await translateValues(sources);
+  return Object.fromEntries(names.map((n, i) => [`${n}_en`, results[i]]));
+}
+
+/**
+ * Kolom _en yang perlu diterjemahkan saat menyimpan:
+ * - versi Inggris masih kosong, atau
+ * - versi Indonesia berubah sementara versi Inggris tidak disentuh
+ *   (agar tetap sesuai). Versi Inggris yang diedit manual tidak ditimpa.
+ */
+function namesToTranslate(
+  key: EntityKey,
+  values: Record<string, unknown>,
+  old: Record<string, unknown> | null,
+) {
+  return bilingualFields(key).filter((n) => {
+    const idVal = values[`${n}_id`];
+    const enVal = values[`${n}_en`];
+    if (isEmpty(idVal)) return false;
+    if (isEmpty(enVal)) return true;
+    return (
+      old !== null &&
+      !same(idVal, old[`${n}_id`]) &&
+      same(enVal, old[`${n}_en`])
+    );
+  });
+}
+
+/** Tombol "Terjemahkan" di form: isi semua versi Inggris dari versi Indonesia. */
+export async function translateRecord(
+  key: EntityKey,
+  values: Record<string, unknown>,
+): Promise<
+  | { ok: true; translated: Record<string, Bilingual> }
+  | { ok: false; error: string }
+> {
+  await requireAdmin();
+  if (!(key in ENTITIES))
+    return { ok: false, error: "Jenis konten tidak dikenal." };
+  const names = bilingualFields(key).filter((n) => {
+    const v = values[`${n}_id`];
+    const valid =
+      typeof v === "string" ||
+      (Array.isArray(v) && v.every((x) => typeof x === "string"));
+    return valid && !isEmpty(v);
+  });
+  try {
+    return { ok: true, translated: await translateFields(names, values) };
+  } catch {
+    return {
+      ok: false,
+      error: "Layanan terjemahan sedang tidak bisa dihubungi.",
+    };
+  }
 }
 
 /* -------------------------------------------------------------------------- */
@@ -55,16 +148,40 @@ export async function saveRecord(
     return { ok: false, error: "Periksa kembali isian form.", fieldErrors };
   }
 
+  const record = parsed.data;
+  let old: Record<string, unknown> | null = null;
+  if (id) {
+    const { data: row } = await untyped(supabase)
+      .from(key)
+      .select("*")
+      .eq("id", id)
+      .maybeSingle();
+    old = (row as Record<string, unknown> | null) ?? null;
+  }
+
+  let translated: Record<string, Bilingual> = {};
+  let warning: string | undefined;
+  try {
+    translated = await translateFields(
+      namesToTranslate(key, record, old),
+      record,
+    );
+    Object.assign(record, translated);
+  } catch {
+    warning =
+      "Terjemahan otomatis gagal; versi Inggris tidak diperbarui (website memakai versi Indonesia).";
+  }
+
   const table = untyped(supabase).from(key);
   const query = id
-    ? table.update(parsed.data).eq("id", id).select("id").single()
-    : table.insert(parsed.data).select("id").single();
+    ? table.update(record).eq("id", id).select("id").single()
+    : table.insert(record).select("id").single();
   const { data, error } = await query;
 
   if (error) return { ok: false, error: dbError(error) };
 
   refreshPublicPages(key);
-  return { ok: true, id: (data as { id: string }).id };
+  return { ok: true, id: (data as { id: string }).id, translated, warning };
 }
 
 export async function deleteRecord(
