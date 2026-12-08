@@ -38,7 +38,7 @@ export function SmoothScroll() {
       if (cancelled) return;
       lenis = new LenisClass({
         autoRaf: true,
-        anchors: { offset: -88 },
+        anchors: true,
         lerp: 0.14,
         stopInertiaOnNavigate: true,
       });

@@ -5,14 +5,12 @@ import { Cta } from "@/components/home/cta";
 import { Experience } from "@/components/home/experience";
 import { FeaturedProjects } from "@/components/home/featured-projects";
 import { Hero } from "@/components/home/hero";
-import { LatestPosts } from "@/components/home/latest-posts";
 import { Services } from "@/components/home/services";
 import { SkillMarquee } from "@/components/home/skill-marquee";
 import { JsonLd } from "@/components/json-ld";
 import { localized } from "@/lib/content";
 import {
   getCategories,
-  getPosts,
   getProfile,
   getProjects,
   getResume,
@@ -101,25 +99,16 @@ function personSchema(
 }
 
 export default async function HomePage() {
-  const [
-    locale,
-    profile,
-    services,
-    allProjects,
-    categories,
-    skills,
-    resume,
-    posts,
-  ] = await Promise.all([
-    getLocale(),
-    getProfile(),
-    getServices(),
-    getProjects(),
-    getCategories(),
-    getSkills(),
-    getResume(),
-    getPosts(),
-  ]);
+  const [locale, profile, services, allProjects, categories, skills, resume] =
+    await Promise.all([
+      getLocale(),
+      getProfile(),
+      getServices(),
+      getProjects(),
+      getCategories(),
+      getSkills(),
+      getResume(),
+    ]);
 
   return (
     <>
@@ -144,7 +133,6 @@ export default async function HomePage() {
         />
       )}
       <Experience {...resume} />
-      <LatestPosts posts={posts.slice(0, 3)} />
       <Cta email={profile?.email ?? null} />
     </>
   );

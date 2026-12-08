@@ -7,10 +7,10 @@ import {
   GraduationCap,
   LayoutDashboard,
   Mail,
-  Newspaper,
   Sparkles,
   Tags,
   UserRound,
+  Users,
   Wrench,
   type LucideIcon,
 } from "lucide-react";
@@ -69,7 +69,6 @@ export function AdminNav({ unreadBadge }: { unreadBadge: ReactNode }) {
       items: [
         { href: "/admin/projects", label: "Proyek", Icon: FolderKanban },
         { href: "/admin/categories", label: "Kategori", Icon: Tags },
-        { href: "/admin/posts", label: "Blog", Icon: Newspaper },
         { href: "/admin/services", label: "Layanan", Icon: Wrench },
       ],
     },
@@ -80,6 +79,7 @@ export function AdminNav({ unreadBadge }: { unreadBadge: ReactNode }) {
         { href: "/admin/skills", label: "Skill", Icon: Sparkles },
         { href: "/admin/experiences", label: "Pengalaman", Icon: Briefcase },
         { href: "/admin/educations", label: "Pendidikan", Icon: GraduationCap },
+        { href: "/admin/organizations", label: "Organisasi", Icon: Users },
         { href: "/admin/certifications", label: "Sertifikat", Icon: Award },
       ],
     },

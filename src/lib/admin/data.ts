@@ -76,11 +76,8 @@ export async function getMessages() {
 
 export async function getDashboard() {
   const { supabase } = await requireAdmin();
-  const count = (table: "projects" | "posts") =>
-    supabase.from(table).select("id", { count: "exact", head: true });
-  const [projects, posts, unread, latest] = await Promise.all([
-    count("projects"),
-    count("posts"),
+  const [projects, unread, latest] = await Promise.all([
+    supabase.from("projects").select("id", { count: "exact", head: true }),
     supabase
       .from("messages")
       .select("id", { count: "exact", head: true })
@@ -93,7 +90,6 @@ export async function getDashboard() {
   ]);
   return {
     projects: projects.count ?? 0,
-    posts: posts.count ?? 0,
     unread: unread.count ?? 0,
     latest: latest.data ?? [],
   };

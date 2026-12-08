@@ -12,7 +12,6 @@ import { z } from "zod";
 export type FieldType =
   | "text"
   | "textarea"
-  | "markdown"
   | "slug"
   | "number"
   | "checkbox"
@@ -54,13 +53,13 @@ export type Column = {
 export type EntityKey =
   | "projects"
   | "categories"
-  | "posts"
   | "services"
   | "testimonials"
   | "skills"
   | "experiences"
   | "educations"
   | "certifications"
+  | "organizations"
   | "profile";
 
 export type EntityConfig = {
@@ -213,59 +212,6 @@ export const ENTITIES: Record<EntityKey, EntityConfig> = {
         required: true,
       },
       sortOrder,
-    ],
-  },
-
-  posts: {
-    key: "posts",
-    label: "Blog",
-    singular: "artikel",
-    titleColumn: "title_id",
-    tags: ["posts"],
-    order: [{ column: "created_at", ascending: false }],
-    columns: [
-      { name: "title_id", label: "Judul" },
-      { name: "published", label: "Terbit", type: "bool" },
-      { name: "published_at", label: "Tanggal terbit", type: "date" },
-    ],
-    fields: [
-      {
-        name: "title",
-        label: "Judul",
-        type: "text",
-        bilingual: true,
-        required: true,
-      },
-      {
-        name: "slug",
-        label: "Slug (alamat URL)",
-        type: "slug",
-        slugFrom: "title_id",
-        required: true,
-        help: "Dibuat otomatis dari judul; boleh diubah.",
-      },
-      {
-        name: "excerpt",
-        label: "Kutipan singkat",
-        type: "textarea",
-        bilingual: true,
-        rows: 2,
-      },
-      {
-        name: "content",
-        label: "Isi artikel (Markdown)",
-        type: "markdown",
-        bilingual: true,
-        required: true,
-        rows: 18,
-      },
-      { name: "cover_url", label: "Gambar sampul", type: "image" },
-      {
-        name: "published",
-        label: "Publikasikan",
-        type: "checkbox",
-        help: "Biarkan kosong untuk menyimpan sebagai draf. Tanggal terbit diisi otomatis saat pertama dipublikasikan.",
-      },
     ],
   },
 
@@ -465,6 +411,55 @@ export const ENTITIES: Record<EntityKey, EntityConfig> = {
     ],
   },
 
+  organizations: {
+    key: "organizations",
+    label: "Organisasi",
+    singular: "organisasi",
+    titleColumn: "name",
+    tags: ["organizations"],
+    order: [
+      { column: "sort_order", ascending: true },
+      { column: "start_date", ascending: false },
+    ],
+    columns: [
+      { name: "name", label: "Organisasi" },
+      { name: "position_id", label: "Jabatan" },
+      { name: "start_date", label: "Mulai", type: "month" },
+    ],
+    fields: [
+      { name: "name", label: "Nama organisasi", type: "text", required: true },
+      {
+        name: "position",
+        label: "Jabatan",
+        type: "text",
+        bilingual: true,
+        required: true,
+      },
+      {
+        name: "start_date",
+        label: "Mulai",
+        type: "month",
+        required: true,
+        half: true,
+      },
+      {
+        name: "end_date",
+        label: "Selesai",
+        type: "month",
+        half: true,
+        help: "Kosongkan bila masih berjalan.",
+      },
+      {
+        name: "description",
+        label: "Deskripsi kegiatan",
+        type: "textarea",
+        bilingual: true,
+        rows: 4,
+      },
+      sortOrder,
+    ],
+  },
+
   certifications: {
     key: "certifications",
     label: "Sertifikat",
@@ -583,7 +578,6 @@ function fieldSchema(field: Field, required: boolean): z.ZodType {
   switch (field.type) {
     case "text":
     case "textarea":
-    case "markdown":
       return required ? z.string().trim().min(1, REQUIRED) : optionalText;
     case "slug":
       return z
@@ -652,7 +646,11 @@ export function entitySchema(key: EntityKey) {
   let schema: z.ZodType<Record<string, unknown>> = z.object(shape);
 
   // Tanggal selesai tidak boleh sebelum tanggal mulai.
-  if (key === "experiences" || key === "educations") {
+  if (
+    key === "experiences" ||
+    key === "educations" ||
+    key === "organizations"
+  ) {
     schema = (schema as z.ZodObject).refine(
       (v) =>
         !v.end_date ||

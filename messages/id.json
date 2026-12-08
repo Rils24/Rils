@@ -4,8 +4,6 @@
     "description": "Portofolio Syahril Aprialsyah, web developer dari Padang yang membangun sistem informasi.",
     "projectsTitle": "Proyek",
     "projectsDescription": "Studi kasus sistem informasi dan aplikasi web yang dibangun Syahril Aprialsyah.",
-    "blogTitle": "Blog",
-    "blogDescription": "Tulisan tentang pengembangan web dan sistem informasi.",
     "contactTitle": "Kontak",
     "contactDescription": "Hubungi Syahril Aprialsyah untuk proyek aplikasi web atau sistem informasi."
   },
@@ -23,11 +21,12 @@
     "label": "Navigasi utama",
     "home": "Beranda",
     "projects": "Proyek",
-    "blog": "Blog",
     "contact": "Kontak",
     "hireMe": "Hire Me",
     "openMenu": "Buka menu",
-    "closeMenu": "Tutup menu"
+    "closeMenu": "Tutup menu",
+    "about": "Tentang Saya",
+    "education": "Pendidikan"
   },
   "Hero": {
     "contact": "Hubungi saya",
@@ -106,7 +105,8 @@
     "work": "Pekerjaan",
     "education": "Pendidikan",
     "certifications": "Sertifikat",
-    "credential": "Lihat sertifikat"
+    "credential": "Lihat sertifikat",
+    "organizations": "Organisasi"
   },
   "Testimonials": {
     "eyebrow": "Ulasan Klien",
@@ -115,19 +115,6 @@
     "next": "Testimoni berikutnya",
     "pause": "Hentikan pergantian otomatis",
     "play": "Lanjutkan pergantian otomatis"
-  },
-  "Blog": {
-    "eyebrow": "Blog & Catatan",
-    "title": "Blog",
-    "latest": "Tulisan terbaru",
-    "intro": "Catatan dari proyek dan hal-hal yang saya pelajari selama membangun sistem.",
-    "viewAll": "Semua tulisan",
-    "readingTime": "{minutes} menit baca",
-    "empty": "Belum ada tulisan.",
-    "back": "Semua tulisan",
-    "share": "Bagikan",
-    "copyLink": "Salin tautan",
-    "copied": "Tautan disalin"
   },
   "Cta": {
     "eyebrow": "Kolaborasi",

@@ -22,7 +22,6 @@ export async function generateMetadata({
 /** Halaman publik untuk konten yang punya halaman sendiri. */
 const PUBLIC_PATH: Partial<Record<string, string>> = {
   projects: "/id/projects/",
-  posts: "/id/blog/",
 };
 
 async function EditEntityContent({

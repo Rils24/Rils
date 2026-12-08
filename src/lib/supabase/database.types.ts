@@ -206,6 +206,48 @@ export type Database = {
         };
         Relationships: [];
       };
+      organizations: {
+        Row: {
+          created_at: string;
+          description_en: string | null;
+          description_id: string | null;
+          end_date: string | null;
+          id: string;
+          name: string;
+          position_en: string | null;
+          position_id: string;
+          sort_order: number;
+          start_date: string;
+          updated_at: string;
+        };
+        Insert: {
+          created_at?: string;
+          description_en?: string | null;
+          description_id?: string | null;
+          end_date?: string | null;
+          id?: string;
+          name: string;
+          position_en?: string | null;
+          position_id: string;
+          sort_order?: number;
+          start_date: string;
+          updated_at?: string;
+        };
+        Update: {
+          created_at?: string;
+          description_en?: string | null;
+          description_id?: string | null;
+          end_date?: string | null;
+          id?: string;
+          name?: string;
+          position_en?: string | null;
+          position_id?: string;
+          sort_order?: number;
+          start_date?: string;
+          updated_at?: string;
+        };
+        Relationships: [];
+      };
       posts: {
         Row: {
           content_en: string | null;

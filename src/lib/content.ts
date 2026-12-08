@@ -20,13 +20,3 @@ export function localized<T>(
 ): T {
   return locale === "en" && isFilled(enValue) ? (enValue as T) : idValue;
 }
-
-/** Estimasi waktu baca (menit) dari teks Markdown, ~200 kata per menit. */
-export function readingMinutes(markdown: string) {
-  const words = markdown
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/[#>*_`[\]()!-]/g, " ")
-    .split(/\s+/)
-    .filter(Boolean).length;
-  return Math.max(1, Math.round(words / 200));
-}

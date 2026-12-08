@@ -34,8 +34,9 @@ export async function Footer() {
             {(
               [
                 ["/", nav("home")],
+                ["/#about", nav("about")],
+                ["/#education", nav("education")],
                 ["/projects", nav("projects")],
-                ["/blog", nav("blog")],
                 ["/contact", nav("contact")],
               ] as const
             ).map(([href, label]) => (

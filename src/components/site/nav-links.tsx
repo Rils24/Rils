@@ -4,11 +4,13 @@ import { useLinkStatus } from "next/link";
 import { Link, usePathname } from "@/i18n/navigation";
 
 export type NavItem = {
-  href: "/" | "/projects" | "/blog" | "/contact";
+  href: "/" | "/#about" | "/#education" | "/projects" | "/contact";
   label: string;
 };
 
 function isActive(pathname: string, href: string) {
+  // Link ke bagian di Home tidak ditandai aktif; "Beranda" yang aktif di sana.
+  if (href.includes("#")) return false;
   return href === "/" ? pathname === "/" : pathname.startsWith(href);
 }
 
@@ -74,7 +76,7 @@ export function NavLinks({
               aria-current={active ? "page" : undefined}
               className={
                 orientation === "horizontal"
-                  ? "relative inline-flex min-h-10 cursor-pointer items-center rounded-full px-3.5 py-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase transition-colors duration-200 hover:text-foreground aria-[current=page]:text-foreground"
+                  ? "relative inline-flex min-h-10 cursor-pointer whitespace-nowrap items-center rounded-full px-3.5 py-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase transition-colors duration-200 hover:text-foreground aria-[current=page]:text-foreground"
                   : "flex min-h-11 cursor-pointer items-center rounded-xl px-3 py-3 text-base font-semibold tracking-[0.08em] text-muted uppercase transition-colors duration-200 hover:bg-surface-2/60 hover:text-foreground aria-[current=page]:text-foreground"
               }
             >

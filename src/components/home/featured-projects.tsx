@@ -79,13 +79,7 @@ export async function FeaturedProjects({
   );
 }
 
-export function SeeAll({
-  href,
-  label,
-}: {
-  href: "/projects" | "/blog";
-  label: string;
-}) {
+export function SeeAll({ href, label }: { href: "/projects"; label: string }) {
   return (
     <Link
       href={href}

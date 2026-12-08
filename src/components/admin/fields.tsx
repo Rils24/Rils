@@ -2,7 +2,6 @@
 
 import { useEffect, useState } from "react";
 import { Controller, useFormContext, useWatch } from "react-hook-form";
-import { Markdown } from "@/components/markdown";
 import { slugify, type Field } from "@/lib/admin/entities";
 import { ImageInput, ImagesInput, PdfInput } from "./upload";
 
@@ -158,64 +157,6 @@ function ListTextInner({
   );
 }
 
-function MarkdownInput({
-  name,
-  rows,
-  invalid,
-  help,
-}: {
-  name: string;
-  rows?: number;
-  invalid: boolean;
-  help?: string;
-}) {
-  const { register, control } = useFormContext();
-  const value = (useWatch({ control, name }) as string) ?? "";
-  const [preview, setPreview] = useState(false);
-
-  return (
-    <div className="overflow-hidden rounded-xl border border-border">
-      <div
-        role="tablist"
-        aria-label="Mode editor"
-        className="flex border-b border-border bg-surface-2 text-sm"
-      >
-        {[
-          { key: false, label: "Tulis" },
-          { key: true, label: "Pratinjau" },
-        ].map((tab) => (
-          <button
-            key={tab.label}
-            type="button"
-            role="tab"
-            aria-selected={preview === tab.key}
-            onClick={() => setPreview(tab.key)}
-            className="px-4 py-2 font-medium text-muted aria-selected:bg-background aria-selected:text-foreground"
-          >
-            {tab.label}
-          </button>
-        ))}
-      </div>
-      <textarea
-        rows={rows ?? 16}
-        hidden={preview}
-        className="block w-full resize-y bg-background px-4 py-3 font-mono text-sm outline-offset-[-2px]"
-        {...a11y(name, invalid, help)}
-        {...register(name)}
-      />
-      {preview && (
-        <div className="min-h-64 bg-background px-6 py-5">
-          {value.trim() ? (
-            <Markdown>{value}</Markdown>
-          ) : (
-            <p className="text-sm text-muted">Belum ada isi.</p>
-          )}
-        </div>
-      )}
-    </div>
-  );
-}
-
 function SlugInput({
   name,
   source,
@@ -283,16 +224,6 @@ export function FieldInput(props: Props) {
           className={`${inputClass} resize-y`}
           {...common}
           {...register(name)}
-        />
-      );
-      break;
-    case "markdown":
-      input = (
-        <MarkdownInput
-          name={name}
-          rows={field.rows}
-          invalid={invalid}
-          help={field.help}
         />
       );
       break;

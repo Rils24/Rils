@@ -22,8 +22,9 @@ export async function Navbar() {
 
   const items: NavItem[] = [
     { href: "/", label: t("home") },
+    { href: "/#about", label: t("about") },
+    { href: "/#education", label: t("education") },
     { href: "/projects", label: t("projects") },
-    { href: "/blog", label: t("blog") },
     { href: "/contact", label: t("contact") },
   ];
 
@@ -38,12 +39,12 @@ export async function Navbar() {
           <span>{shortName}</span>
         </Link>
 
-        <nav aria-label={t("label")} className="hidden md:block">
+        <nav aria-label={t("label")} className="hidden lg:block">
           <NavLinks items={items} />
         </nav>
 
         <div className="flex items-center gap-2">
-          <div className="hidden md:block">
+          <div className="hidden lg:block">
             <LocaleSwitcher />
           </div>
           <ThemeToggle />
@@ -53,7 +54,7 @@ export async function Navbar() {
               className={buttonClass(
                 "primary",
                 "md",
-                "max-[359px]:px-3.5 text-xs tracking-[0.04em]",
+                "text-xs tracking-[0.04em] max-[359px]:px-3.5",
               )}
             >
               {t("hireMe")}

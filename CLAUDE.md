@@ -21,5 +21,6 @@
 - Hak tulis = `public.is_admin()` (user terdaftar di `admin_users`), bukan sekadar role authenticated, karena signup Supabase bisa terbuka.
 - `messages`: pengunjung tidak bisa INSERT langsung; form kontak memanggil RPC `submit_message` (rate limit 3/10 menit per hash IP, 30/jam global) lewat server action `src/lib/actions/contact.ts`.
 - Kolom `_en` boleh null. Grup skill: frontend/backend/database/other. Ikon layanan: `code`/`database`/`clipboard` (lihat `components/home/services.tsx`).
+- Blog sudah dihapus dari situs dan admin (tabel `posts` masih ada di database, tidak dipakai). Organisasi (tabel `organizations`) tampil di dalam `#education` pada Home; header/footer menaut ke `/#about` dan `/#education`.
 - Skill `/unslop` belum terpasang di mesin ini; audit desain dilakukan manual.
 - Animasi di `src/components/motion/`: library `motion` (= Framer Motion, import dari `motion/react`), GSAP hanya di-import dinamis di `HeroParallax`, Lenis di `SmoothScroll` (instance via `getLenis()`). `MotionConfig reducedMotion="user"` di layout. Cek reduced motion/perangkat sentuh pakai `usePrefersReducedMotion`/`usePointerEffects` dari `motion/hooks.ts` (aman untuk hydration), bukan `useReducedMotion`. Durasi transisi UI 0,3–0,8 detik.

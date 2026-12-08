@@ -1,4 +1,4 @@
-import { FolderKanban, Mail, Newspaper, Plus, UserRound } from "lucide-react";
+import { FolderKanban, Mail, Plus, UserRound } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -21,12 +21,6 @@ async function DashboardContent() {
       Icon: FolderKanban,
     },
     {
-      label: "Artikel",
-      value: data.posts,
-      href: "/admin/posts",
-      Icon: Newspaper,
-    },
-    {
       label: "Pesan belum dibaca",
       value: data.unread,
       href: "/admin/messages",
@@ -36,7 +30,7 @@ async function DashboardContent() {
 
   return (
     <>
-      <ul className="grid gap-4 sm:grid-cols-3">
+      <ul className="grid gap-4 sm:grid-cols-2">
         {stats.map(({ label, value, href, Icon }) => (
           <li key={label}>
             <Link
@@ -58,9 +52,6 @@ async function DashboardContent() {
       <div className="mt-8 flex flex-wrap gap-2">
         <Link href="/admin/projects/new" className={buttonClass("primary")}>
           <Plus aria-hidden="true" className="size-4" /> Proyek baru
-        </Link>
-        <Link href="/admin/posts/new" className={buttonClass("secondary")}>
-          <Plus aria-hidden="true" className="size-4" /> Artikel baru
         </Link>
         <Link href="/admin/profile" className={buttonClass("secondary")}>
           <UserRound aria-hidden="true" className="size-4" /> Edit profil

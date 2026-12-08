@@ -16,12 +16,12 @@ export type Category = Tables<"categories">;
 export type Project = Tables<"projects"> & {
   category: Pick<Category, "id" | "slug" | "name_id" | "name_en"> | null;
 };
-export type Post = Tables<"posts">;
 export type Service = Tables<"services">;
 export type Skill = Tables<"skills">;
 export type Experience = Tables<"experiences">;
 export type Education = Tables<"educations">;
 export type Certification = Tables<"certifications">;
+export type Organization = Tables<"organizations">;
 
 const PROJECT_SELECT = "*, category:categories(id, slug, name_id, name_en)";
 
@@ -77,24 +77,6 @@ export async function getProject(slug: string): Promise<Project | null> {
   return projects.find((p) => p.slug === slug) ?? null;
 }
 
-export async function getPosts(): Promise<Post[]> {
-  "use cache";
-  cacheLife("days");
-  cacheTag("posts");
-  const { data, error } = await createPublicClient()
-    .from("posts")
-    .select("*")
-    .eq("published", true)
-    .order("published_at", { ascending: false });
-  if (error) fail("posts", error.message);
-  return data;
-}
-
-export async function getPost(slug: string): Promise<Post | null> {
-  const posts = await getPosts();
-  return posts.find((p) => p.slug === slug) ?? null;
-}
-
 export async function getServices(): Promise<Service[]> {
   "use cache";
   cacheLife("days");
@@ -123,32 +105,41 @@ export async function getResume(): Promise<{
   experiences: Experience[];
   educations: Education[];
   certifications: Certification[];
+  organizations: Organization[];
 }> {
   "use cache";
   cacheLife("days");
-  cacheTag("experiences", "educations", "certifications");
+  cacheTag("experiences", "educations", "certifications", "organizations");
   const supabase = createPublicClient();
-  const [experiences, educations, certifications] = await Promise.all([
-    supabase
-      .from("experiences")
-      .select("*")
-      .order("sort_order")
-      .order("start_date", { ascending: false }),
-    supabase
-      .from("educations")
-      .select("*")
-      .order("sort_order")
-      .order("start_date", { ascending: false }),
-    supabase.from("certifications").select("*").order("sort_order"),
-  ]);
+  const [experiences, educations, certifications, organizations] =
+    await Promise.all([
+      supabase
+        .from("experiences")
+        .select("*")
+        .order("sort_order")
+        .order("start_date", { ascending: false }),
+      supabase
+        .from("educations")
+        .select("*")
+        .order("sort_order")
+        .order("start_date", { ascending: false }),
+      supabase.from("certifications").select("*").order("sort_order"),
+      supabase
+        .from("organizations")
+        .select("*")
+        .order("sort_order")
+        .order("start_date", { ascending: false }),
+    ]);
   if (experiences.error) fail("experiences", experiences.error.message);
   if (educations.error) fail("educations", educations.error.message);
   if (certifications.error)
     fail("certifications", certifications.error.message);
+  if (organizations.error) fail("organizations", organizations.error.message);
   return {
     experiences: experiences.data,
     educations: educations.data,
     certifications: certifications.data,
+    organizations: organizations.data,
   };
 }
 

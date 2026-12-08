@@ -4,8 +4,6 @@
     "description": "Portfolio of Syahril Aprialsyah, a web developer from Padang building information systems.",
     "projectsTitle": "Projects",
     "projectsDescription": "Case studies of information systems and web applications built by Syahril Aprialsyah.",
-    "blogTitle": "Blog",
-    "blogDescription": "Writing about web development and information systems.",
     "contactTitle": "Contact",
     "contactDescription": "Get in touch with Syahril Aprialsyah about a web app or information system project."
   },
@@ -23,11 +21,12 @@
     "label": "Main navigation",
     "home": "Home",
     "projects": "Projects",
-    "blog": "Blog",
     "contact": "Contact",
     "hireMe": "Hire Me",
     "openMenu": "Open menu",
-    "closeMenu": "Close menu"
+    "closeMenu": "Close menu",
+    "about": "About Me",
+    "education": "Education"
   },
   "Hero": {
     "contact": "Contact Me",
@@ -106,7 +105,8 @@
     "work": "Work",
     "education": "Education",
     "certifications": "Certifications",
-    "credential": "View credential"
+    "credential": "View credential",
+    "organizations": "Organizations"
   },
   "Testimonials": {
     "eyebrow": "Testimonials",
@@ -115,19 +115,6 @@
     "next": "Next testimonial",
     "pause": "Pause auto-rotation",
     "play": "Resume auto-rotation"
-  },
-  "Blog": {
-    "eyebrow": "Journal",
-    "title": "Blog",
-    "latest": "Latest from Blog",
-    "intro": "Notes from projects and things I learned while building systems.",
-    "viewAll": "All posts",
-    "readingTime": "{minutes} min read",
-    "empty": "No posts yet.",
-    "back": "All posts",
-    "share": "Share",
-    "copyLink": "Copy link",
-    "copied": "Link copied"
   },
   "Cta": {
     "eyebrow": "Let's Connect",

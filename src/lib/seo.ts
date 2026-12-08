@@ -15,7 +15,7 @@ export function siteUrl() {
 
 export const OG_LOCALE: Record<Locale, string> = { id: "id_ID", en: "en_US" };
 
-/** Path tanpa awalan bahasa, mis. "" (home), "/projects", "/blog/slug". */
+/** Path tanpa awalan bahasa, mis. "" (home), "/projects", "/projects/slug". */
 export function localizedUrls(path: string) {
   const languages = Object.fromEntries(
     routing.locales.map((l) => [l, `/${l}${path}`]),
