@@ -14,6 +14,7 @@ import {
   type EntityKey,
 } from "@/lib/admin/entities";
 import { FieldInput } from "./fields";
+import { usePreventFileDropNavigation } from "./upload";
 
 type Values = Record<string, unknown>;
 type Lang = "id" | "en";
@@ -47,6 +48,7 @@ export function EntityForm({
     mode: "onBlur",
   });
   const [translating, setTranslating] = useState(false);
+  usePreventFileDropNavigation();
   const { errors, isSubmitting, isDirty } = form.formState;
   const hasBilingual = entity.fields.some((f) => f.bilingual);
   const langHasError = (l: Lang) =>

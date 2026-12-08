@@ -2,7 +2,7 @@
 
 import { FileText, ImagePlus, Loader2, X } from "lucide-react";
 import Image from "next/image";
-import { useId, useState } from "react";
+import { useEffect, useId, useState, type DragEvent } from "react";
 import { createClient } from "@/lib/supabase/client";
 
 const IMAGE_TYPES = [
@@ -63,7 +63,31 @@ function useUploader(kind: Kind, folder: string) {
 }
 
 const pickerClass =
-  "inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-medium transition-colors hover:border-foreground/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent";
+  "inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-border bg-surface px-4 text-sm font-medium transition-colors hover:border-foreground/40 has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-accent data-[dragging]:border-dashed data-[dragging]:border-accent data-[dragging]:bg-accent/10";
+
+const hasFiles = (e: DragEvent | globalThis.DragEvent) =>
+  Array.from(e.dataTransfer?.types ?? []).includes("Files");
+
+/**
+ * File yang dilepas di luar area unggah dibuka browser di tab baru (perilaku
+ * bawaan) dan isian form yang belum disimpan bisa hilang. Dipasang di form
+ * admin agar drop seperti itu diabaikan.
+ */
+export function usePreventFileDropNavigation() {
+  useEffect(() => {
+    const block = (e: globalThis.DragEvent) => {
+      if (!hasFiles(e)) return;
+      e.preventDefault();
+      if (e.dataTransfer) e.dataTransfer.dropEffect = "none";
+    };
+    window.addEventListener("dragover", block);
+    window.addEventListener("drop", block);
+    return () => {
+      window.removeEventListener("dragover", block);
+      window.removeEventListener("drop", block);
+    };
+  }, []);
+}
 
 function Picker({
   label,
@@ -79,14 +103,42 @@ function Picker({
   onFiles: (files: File[]) => void;
 }) {
   const id = useId();
+  const [dragging, setDragging] = useState(false);
+
+  // Seret-lepas file ke tombol ini = sama dengan memilih lewat dialog.
+  function onDragOver(e: DragEvent) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    e.dataTransfer.dropEffect = busy ? "none" : "copy";
+    if (!busy) setDragging(true);
+  }
+  function onDrop(e: DragEvent) {
+    if (!hasFiles(e)) return;
+    e.preventDefault();
+    e.stopPropagation();
+    setDragging(false);
+    if (busy) return;
+    const files = Array.from(e.dataTransfer.files);
+    if (files.length) onFiles(multiple ? files : files.slice(0, 1));
+  }
+
   return (
-    <label htmlFor={id} className={pickerClass} aria-disabled={busy}>
+    <label
+      htmlFor={id}
+      className={pickerClass}
+      aria-disabled={busy}
+      data-dragging={dragging || undefined}
+      onDragOver={onDragOver}
+      onDragLeave={() => setDragging(false)}
+      onDrop={onDrop}
+    >
       {busy ? (
         <Loader2 aria-hidden="true" className="size-4 animate-spin" />
       ) : (
         <ImagePlus aria-hidden="true" className="size-4" />
       )}
-      {busy ? "Mengunggah…" : label}
+      {busy ? "Mengunggah…" : dragging ? "Lepaskan untuk mengunggah" : label}
       <input
         id={id}
         type="file"
