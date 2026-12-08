@@ -133,7 +133,7 @@ export default async function HomePage() {
         />
       )}
       <Experience {...resume} />
-      <Cta email={profile?.email ?? null} />
+      <Cta email={profile?.email ?? null} profile={profile} />
     </>
   );
 }

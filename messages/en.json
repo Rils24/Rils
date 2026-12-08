@@ -121,7 +121,10 @@
     "eyebrow": "Let's Connect",
     "title": "Let's work together and build something remarkable",
     "body": "Tell me about your workflow and what you need. We'll find the right shape for the app.",
-    "button": "Contact Me"
+    "button": "Contact Me",
+    "directLabel": "Start a conversation",
+    "copyEmail": "Copy",
+    "copied": "Copied"
   },
   "Contact": {
     "title": "Let's talk about your project",

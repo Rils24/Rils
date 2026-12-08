@@ -48,3 +48,6 @@ supabase/.temp
 
 # playwright mcp output
 .playwright-mcp
+
+# local agent skills
+/.agents/

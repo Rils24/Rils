@@ -121,7 +121,10 @@
     "eyebrow": "Kolaborasi",
     "title": "Mari bekerja sama dan wujudkan sistem terbaik Anda",
     "body": "Ceritakan alur kerja dan kebutuhan Anda. Kita cari bentuk aplikasi yang paling pas.",
-    "button": "Hubungi saya"
+    "button": "Hubungi saya",
+    "directLabel": "Mulai diskusi",
+    "copyEmail": "Salin",
+    "copied": "Disalin"
   },
   "Contact": {
     "title": "Mari bicara tentang proyek Anda",
