@@ -60,6 +60,7 @@ export function ProjectMediaSlider({
   }, [thumbnailUrl, gallery]);
 
   const [index, setIndex] = useState(0);
+  const [mountedAll, setMountedAll] = useState(false);
   const touchStart = useRef<{ x: number; y: number } | null>(null);
 
   const total = slides.length;
@@ -72,11 +73,13 @@ export function ProjectMediaSlider({
       e.stopPropagation();
     }
     if (total <= 1) return;
+    if (!mountedAll) setMountedAll(true);
     setIndex((nextIndex + total) % total);
   }
 
   function handleTouchStart(e: TouchEvent) {
     if (!hasMultiple || e.touches.length !== 1) return;
+    if (!mountedAll) setMountedAll(true);
     const touch = e.touches[0];
     touchStart.current = { x: touch.clientX, y: touch.clientY };
   }
@@ -108,6 +111,9 @@ export function ProjectMediaSlider({
     <div className="w-full">
       <div
         className={`relative w-full overflow-hidden ${aspectClass} ${frameClassName}`}
+        onPointerEnter={
+          hasMultiple && !mountedAll ? () => setMountedAll(true) : undefined
+        }
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
       >
@@ -142,21 +148,23 @@ export function ProjectMediaSlider({
                 aria-hidden={i !== active}
                 className="relative size-full shrink-0 overflow-hidden"
               >
-                <div className={`absolute inset-0 ${zoomClass}`}>
-                  <CoverImage
-                    src={src}
-                    alt={
-                      decorative
-                        ? ""
-                        : i === 0
-                          ? title
-                          : t("galleryImage", { number: i + 1, title })
-                    }
-                    placeholder={placeholder}
-                    sizes={sizes}
-                    priority={priority && i === 0}
-                  />
-                </div>
+                {(mountedAll || i === 0) && (
+                  <div className={`absolute inset-0 ${zoomClass}`}>
+                    <CoverImage
+                      src={src}
+                      alt={
+                        decorative
+                          ? ""
+                          : i === 0
+                            ? title
+                            : t("galleryImage", { number: i + 1, title })
+                      }
+                      placeholder={placeholder}
+                      sizes={sizes}
+                      priority={priority && i === 0}
+                    />
+                  </div>
+                )}
               </div>
             ))}
           </div>

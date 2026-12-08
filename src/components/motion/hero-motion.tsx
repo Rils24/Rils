@@ -191,14 +191,22 @@ export function HeroPhoto({
 /* -------------------------------------------------------------------------- */
 
 export function HeroParallax({ targetId }: { targetId: string }) {
-  const reduced = usePrefersReducedMotion();
+  const enabled = usePointerEffects();
 
   useEffect(() => {
-    if (reduced) return;
+    if (!enabled) return;
     let cleanup: (() => void) | undefined;
     let cancelled = false;
+    let started = false;
+    let idleId: number | null = null;
+    let timerId: ReturnType<typeof setTimeout> | null = null;
 
-    (async () => {
+    const boot = async () => {
+      if (started || cancelled) return;
+      started = true;
+      window.removeEventListener("scroll", boot);
+      window.removeEventListener("wheel", boot);
+
       const [{ gsap }, { ScrollTrigger }] = await Promise.all([
         import("gsap"),
         import("gsap/ScrollTrigger"),
@@ -246,13 +254,27 @@ export function HeroParallax({ targetId }: { targetId: string }) {
         lenis?.off("scroll", update);
         ctx.revert();
       };
-    })();
+    };
+
+    window.addEventListener("scroll", boot, { passive: true, once: true });
+    window.addEventListener("wheel", boot, { passive: true, once: true });
+    if ("requestIdleCallback" in window) {
+      idleId = window.requestIdleCallback(() => void boot(), { timeout: 2200 });
+    } else {
+      timerId = setTimeout(() => void boot(), 1600);
+    }
 
     return () => {
       cancelled = true;
+      window.removeEventListener("scroll", boot);
+      window.removeEventListener("wheel", boot);
+      if (idleId !== null && "cancelIdleCallback" in window) {
+        window.cancelIdleCallback(idleId);
+      }
+      if (timerId !== null) clearTimeout(timerId);
       cleanup?.();
     };
-  }, [reduced, targetId]);
+  }, [enabled, targetId]);
 
   return null;
 }

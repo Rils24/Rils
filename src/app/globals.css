@@ -79,9 +79,9 @@
      pertama tanpa menunggu hydration — penting untuk LCP di HP. */
   --animate-fade-up: fade-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-fade-in: fade-in 0.5s ease-out both;
-  --animate-letter-up: letter-up 0.62s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-word-up: letter-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
-  --animate-mask-up: mask-up 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-letter-up: letter-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-word-up: letter-up 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-mask-up: mask-up 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
   --animate-settle: settle 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
 
   @keyframes fade-in {
@@ -91,13 +91,12 @@
   }
   @keyframes letter-up {
     from {
-      opacity: 0;
-      transform: translateY(108%);
+      transform: translateY(18%);
     }
   }
   @keyframes mask-up {
     from {
-      transform: translateY(100%);
+      transform: translateY(16px) scale(1.015);
     }
   }
   @keyframes settle {
@@ -170,8 +169,10 @@
   animation-play-state: paused;
 }
 
-.topo-drift {
-  animation: topo-drift 26s ease-in-out infinite;
+@media (min-width: 1024px) and (pointer: fine) {
+  .topo-drift {
+    animation: topo-drift 26s ease-in-out infinite;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

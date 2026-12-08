@@ -4,8 +4,8 @@
  * Setiap baris memakai whitespace-nowrap agar satu kata tidak pernah terpotong
  * ke baris berikutnya. prefers-reduced-motion: tanpa gerak, hanya fade.
  */
-export const LETTER_STEP = 0.032;
-export const NAME_START = 0.12;
+export const LETTER_STEP = 0.016;
+export const NAME_START = 0;
 
 export function HeroName({
   lines,

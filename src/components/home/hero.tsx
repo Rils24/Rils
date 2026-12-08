@@ -113,13 +113,14 @@ export async function Hero({ profile }: { profile: Profile }) {
             data-parallax="photo"
             className="relative z-10 order-3 mx-auto -mb-2 w-full max-w-[21rem] self-end sm:max-w-[25rem] lg:order-2 lg:-mx-[12%] lg:w-[124%] lg:max-w-none"
           >
-            <HeroPhoto delay={0.14}>
+            <HeroPhoto delay={0}>
               <Image
                 src={HERO_PORTRAIT_SRC}
                 alt={profile.name}
                 fill
                 sizes="(min-width: 1024px) 480px, (min-width: 640px) 400px, 336px"
                 priority
+                fetchPriority="high"
                 className="object-contain object-bottom"
               />
             </HeroPhoto>
