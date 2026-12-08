@@ -23,6 +23,13 @@ export async function FeaturedProjects({
     getTranslations("Projects"),
   ]);
 
+  // Unggulan dulu (urutan admin tetap dipertahankan), lalu sisanya: Home
+  // hanya menampilkan beberapa teratas, jadi daftar ini cukup diurutkan sekali.
+  const ordered = [
+    ...projects.filter((p) => p.featured),
+    ...projects.filter((p) => !p.featured),
+  ];
+
   const usedCategories = categories
     .filter((c) => projects.some((p) => p.category_id === c.id))
     .map((c) => ({
@@ -46,7 +53,7 @@ export async function FeaturedProjects({
         />
 
         <HomeProjectsShowcase
-          projects={projects.map((p) => toProjectCard(p, locale))}
+          projects={ordered.map((p) => toProjectCard(p, locale))}
           categories={usedCategories}
         />
 
@@ -57,6 +64,9 @@ export async function FeaturedProjects({
               className={buttonClass("secondary", "lg", "group")}
             >
               {t("viewAll")}
+              <span className="rounded-full bg-surface-2 px-2 py-0.5 text-xs text-muted tabular-nums">
+                {projects.length}
+              </span>
               <ArrowRight
                 aria-hidden="true"
                 className="size-4 transition-transform duration-200 group-hover:translate-x-1"

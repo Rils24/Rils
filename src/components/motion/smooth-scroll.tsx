@@ -1,10 +1,20 @@
 "use client";
 
 import type Lenis from "lenis";
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { usePathname } from "@/i18n/navigation";
 
 let instance: Lenis | null = null;
+
+/*
+ * Diset oleh pop-up proyek (components/project-modal.tsx) lewat
+ * useLayoutEffect, yang selalu berjalan sebelum useEffect di bawah dalam
+ * commit yang sama, baik saat pop-up dibuka maupun ditutup.
+ */
+let projectModalOpen = false;
+export function setProjectModalOpen(open: boolean) {
+  projectModalOpen = open;
+}
 
 /** Instance Lenis aktif (dipakai GSAP ScrollTrigger di hero agar sinkron). */
 export function getLenis() {
@@ -18,6 +28,7 @@ export function getLenis() {
  */
 export function SmoothScroll() {
   const pathname = usePathname();
+  const modalBefore = useRef(false);
 
   useEffect(() => {
     let lenis: Lenis | null = null;
@@ -42,7 +53,12 @@ export function SmoothScroll() {
   }, []);
 
   useEffect(() => {
-    if (!instance || window.location.hash) return;
+    // Membuka, berpindah di dalam, atau menutup pop-up proyek mengubah URL
+    // tetapi halaman di belakangnya tetap: jangan gulir ke atas.
+    const modalNow = projectModalOpen;
+    const skip = modalNow || modalBefore.current;
+    modalBefore.current = modalNow;
+    if (skip || !instance || window.location.hash) return;
     instance.scrollTo(0, { immediate: true, force: true });
   }, [pathname]);
 

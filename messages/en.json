@@ -69,7 +69,11 @@
     "filterLabel": "Filter by category",
     "all": "All",
     "empty": "No projects in this category yet.",
-    "caseStudy": "View case study"
+    "caseStudy": "View case study",
+    "role": "Role",
+    "problem": "Problem",
+    "solution": "Solution",
+    "showMore": "Show {count} more {count, plural, one {project} other {projects}}"
   },
   "Project": {
     "back": "All projects",
@@ -84,7 +88,12 @@
     "gallery": "Gallery",
     "galleryImage": "Image {number} of {title}",
     "others": "More projects",
-    "pending": "Case study details are being written."
+    "pending": "Case study details are being written.",
+    "close": "Close",
+    "prevProject": "Previous project",
+    "nextProject": "Next project",
+    "openFull": "Open full page",
+    "moreProjects": "Project navigation"
   },
   "Experience": {
     "eyebrow": "Journey",

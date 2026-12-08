@@ -4,6 +4,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { useTransition } from "react";
 import { usePathname, useRouter } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { saveLocaleScroll } from "@/lib/locale-scroll";
 
 export function LocaleSwitcher() {
   const t = useTranslations("Common");
@@ -14,8 +15,17 @@ export function LocaleSwitcher() {
 
   function switchTo(next: Locale) {
     if (next === locale || isPending) return;
+    // /id → /en melewati root layout `[locale]`, jadi selalu full page load;
+    // simpan posisi baca agar halaman baru kembali ke tempat yang sama.
+    saveLocaleScroll();
     // next-intl menyimpan pilihan ini di cookie NEXT_LOCALE.
-    startTransition(() => router.replace(pathname, { locale: next }));
+    startTransition(() =>
+      router.replace(
+        // Bawa #hash (mis. /#projects) agar tidak hilang.
+        `${pathname}${window.location.search}${window.location.hash}`,
+        { locale: next, scroll: false },
+      ),
+    );
   }
 
   return (

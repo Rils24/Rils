@@ -10,6 +10,7 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { routing } from "@/i18n/routing";
 import { fontVariables } from "../fonts";
 import { getProfile } from "@/lib/data";
+import { restoreLocaleScrollScript } from "@/lib/locale-scroll";
 import { siteUrl } from "@/lib/seo";
 import { Analytics } from "@vercel/analytics/next";
 import "../globals.css";
@@ -35,6 +36,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function LocaleLayout({
   children,
+  modal,
 }: LayoutProps<"/[locale]">) {
   const locale = await rootLocale();
   if (!hasLocale(routing.locales, locale)) notFound();
@@ -79,11 +81,17 @@ export default async function LocaleLayout({
                 {children}
               </main>
               <Footer />
+              {/* Pop-up studi kasus (route `@modal/(.)projects/[slug]`). */}
+              {modal}
             </MotionProvider>
             {/* Hanya aktif di Vercel; di lokal script-nya tidak ada (404). */}
             {process.env.VERCEL ? <Analytics /> : null}
           </NextIntlClientProvider>
         </ThemeProvider>
+        {/* Kembalikan posisi baca setelah ganti bahasa (lihat lib/locale-scroll). */}
+        <script
+          dangerouslySetInnerHTML={{ __html: restoreLocaleScrollScript }}
+        />
       </body>
     </html>
   );

@@ -2,12 +2,25 @@
 
 import { useTranslations } from "next-intl";
 import { useMemo, useState } from "react";
-import { ProjectCard, type ProjectCardData } from "@/components/project-card";
+import { CategoryTabs, countByCategory } from "@/components/category-tabs";
+import {
+  ProjectCard,
+  ProjectCaseRow,
+  type ProjectCardData,
+} from "@/components/project-card";
+
+/**
+ * Home hanya memamerkan beberapa proyek teratas agar section tidak memanjang
+ * seiring bertambahnya portofolio: 1 baris studi kasus besar + 2 kartu.
+ * Daftar lengkap ada di /projects.
+ */
+const HOME_LIMIT = 3;
 
 export function HomeProjectsShowcase({
   projects,
   categories,
 }: {
+  /** Semua proyek, sudah diurutkan (unggulan dulu). */
   projects: ProjectCardData[];
   categories: { slug: string; name: string }[];
 }) {
@@ -15,65 +28,47 @@ export function HomeProjectsShowcase({
   const common = useTranslations("Common");
   const [active, setActive] = useState<string | null>(null);
 
+  const counts = useMemo(() => countByCategory(projects), [projects]);
   const visible = useMemo(
     () =>
-      active
+      (active
         ? projects.filter((p) => p.categorySlug === active)
-        : projects,
+        : projects
+      ).slice(0, HOME_LIMIT),
     [active, projects],
   );
-
-  const options = useMemo(
-    () => [{ slug: null, name: t("all") }, ...categories],
-    [categories, t],
-  );
+  const [lead, ...rest] = visible;
+  const placeholder = common("imageComingSoon");
 
   return (
     <div>
       {categories.length > 1 && (
-        <div
-          role="group"
-          aria-label={t("filterLabel")}
-          className="mb-10 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-b border-border/75 pb-2"
-        >
-          {options.map((option) => {
-            const isSelected = active === option.slug;
-            return (
-              <button
-                key={option.slug ?? "all"}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => setActive(option.slug)}
-                className="relative min-h-10 cursor-pointer px-2.5 py-2 text-xs font-semibold tracking-[0.14em] text-muted uppercase transition-colors duration-150 hover:text-foreground aria-pressed:text-foreground"
-              >
-                {option.name}
-                <span
-                  aria-hidden="true"
-                  className={`pointer-events-none absolute inset-x-0 -bottom-[9px] h-[2px] origin-center rounded-full bg-accent transition-transform duration-200 ease-out ${
-                    isSelected ? "scale-x-100 opacity-100" : "scale-x-0 opacity-0"
-                  }`}
-                />
-              </button>
-            );
-          })}
-        </div>
+        <CategoryTabs
+          categories={categories}
+          counts={counts}
+          total={projects.length}
+          active={active}
+          onChange={setActive}
+          align="center"
+        />
       )}
 
-      {visible.length > 0 ? (
-        <ul
+      {lead ? (
+        <div
           key={active ?? "all"}
-          className="grid gap-5 motion-safe:animate-fade-up sm:grid-cols-2 lg:grid-cols-3"
+          className="flex flex-col gap-12 motion-safe:animate-fade-up md:gap-16"
         >
-          {visible.slice(0, 6).map((project) => (
-            <li key={project.slug}>
-              <ProjectCard
-                project={project}
-                placeholder={common("imageComingSoon")}
-                variant="gallery"
-              />
-            </li>
-          ))}
-        </ul>
+          <ProjectCaseRow project={lead} index={0} placeholder={placeholder} />
+          {rest.length > 0 && (
+            <ul className="grid gap-5 md:grid-cols-2">
+              {rest.map((project) => (
+                <li key={project.slug}>
+                  <ProjectCard project={project} placeholder={placeholder} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </div>
       ) : (
         <p className="py-12 text-center text-muted">{t("empty")}</p>
       )}

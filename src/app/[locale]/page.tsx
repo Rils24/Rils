@@ -121,9 +121,6 @@ export default async function HomePage() {
     getPosts(),
   ]);
 
-  const featured = allProjects.filter((p) => p.featured);
-  const showcaseProjects = featured.length ? featured : allProjects;
-
   return (
     <>
       {profile && (
@@ -134,7 +131,7 @@ export default async function HomePage() {
       {profile && <Hero profile={profile} />}
       <SkillMarquee skills={skills} />
       <Services services={services} profile={profile} />
-      <FeaturedProjects projects={showcaseProjects} categories={categories} />
+      <FeaturedProjects projects={allProjects} categories={categories} />
       {profile && (
         <About
           profile={profile}

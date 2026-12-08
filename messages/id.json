@@ -69,7 +69,11 @@
     "filterLabel": "Filter kategori",
     "all": "Semua",
     "empty": "Belum ada proyek di kategori ini.",
-    "caseStudy": "Lihat studi kasus"
+    "caseStudy": "Lihat studi kasus",
+    "role": "Peran",
+    "problem": "Masalah",
+    "solution": "Solusi",
+    "showMore": "Tampilkan {count} proyek lagi"
   },
   "Project": {
     "back": "Semua proyek",
@@ -84,7 +88,12 @@
     "gallery": "Galeri",
     "galleryImage": "Gambar {number} dari {title}",
     "others": "Proyek lainnya",
-    "pending": "Detail studi kasus sedang dilengkapi."
+    "pending": "Detail studi kasus sedang dilengkapi.",
+    "close": "Tutup",
+    "prevProject": "Proyek sebelumnya",
+    "nextProject": "Proyek berikutnya",
+    "openFull": "Buka halaman penuh",
+    "moreProjects": "Navigasi proyek"
   },
   "Experience": {
     "eyebrow": "Perjalanan",
