@@ -7,17 +7,20 @@ import { DeleteRecord } from "@/components/admin/delete-record";
 import { PageHeader } from "@/components/admin/page-header";
 import { buttonClass } from "@/components/ui/button";
 import { listRecords } from "@/lib/admin/data";
-import { ENTITIES, isEntityKey, type Column } from "@/lib/admin/entities";
+import {
+  ENTITIES,
+  adminPath,
+  entityFromSegment,
+  type Column,
+} from "@/lib/admin/entities";
 import { formatDate } from "@/lib/admin/format";
 import AdminPanelLoading from "../loading";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/admin/[entity]">): Promise<Metadata> {
-  const { entity } = await params;
-  return {
-    title: isEntityKey(entity) ? ENTITIES[entity].label : "Tidak ditemukan",
-  };
+  const key = entityFromSegment((await params).entity);
+  return { title: key ? ENTITIES[key].label : "Tidak ditemukan" };
 }
 
 function Cell({ column, value }: { column: Column; value: unknown }) {
@@ -48,8 +51,8 @@ function Cell({ column, value }: { column: Column; value: unknown }) {
 async function EntityListContent({
   params,
 }: Pick<PageProps<"/admin/[entity]">, "params">) {
-  const { entity: key } = await params;
-  if (!isEntityKey(key)) notFound();
+  const key = entityFromSegment((await params).entity);
+  if (!key) notFound();
 
   const entity = ENTITIES[key];
   const rows = await listRecords(key);
@@ -61,7 +64,7 @@ async function EntityListContent({
         title={entity.label}
         description={`${rows.length} data`}
         action={
-          <Link href={`/admin/${key}/new`} className={buttonClass("primary")}>
+          <Link href={adminPath(key, "new")} className={buttonClass("primary")}>
             <Plus aria-hidden="true" className="size-4" />
             Tambah {entity.singular}
           </Link>
@@ -72,7 +75,7 @@ async function EntityListContent({
         <p className="rounded-2xl border border-dashed border-border p-6 text-sm text-muted">
           Belum ada {entity.singular}.{" "}
           <Link
-            href={`/admin/${key}/new`}
+            href={adminPath(key, "new")}
             className="font-medium text-foreground underline underline-offset-4"
           >
             Tambah sekarang
@@ -104,7 +107,7 @@ async function EntityListContent({
                   <tr key={row.id} className="hover:bg-surface-2/50">
                     <th scope="row" className="px-5 py-3 font-medium">
                       <Link
-                        href={`/admin/${key}/${row.id}`}
+                        href={adminPath(key, row.id)}
                         className="underline-offset-4 hover:underline"
                       >
                         <Cell
@@ -121,7 +124,7 @@ async function EntityListContent({
                     <td className="px-3 py-2">
                       <div className="flex justify-end gap-1">
                         <Link
-                          href={`/admin/${key}/${row.id}`}
+                          href={adminPath(key, row.id)}
                           aria-label={`Edit ${label}`}
                           className="inline-flex h-9 items-center rounded-lg px-3 text-muted transition-colors hover:bg-surface-2 hover:text-foreground"
                         >

@@ -73,6 +73,8 @@ export type EntityConfig = {
   tags: string[];
   /** Kolom yang dipakai sebagai judul baris (konfirmasi hapus, dsb.). */
   titleColumn: string;
+  /** Segmen URL di /admin/<segment> bila berbeda dari `key`. */
+  segment?: string;
 };
 
 export const SLUG_PATTERN = /^[a-z0-9]+(-[a-z0-9]+)*$/;
@@ -104,6 +106,11 @@ export const ENTITIES: Record<EntityKey, EntityConfig> = {
     key: "projects",
     label: "Proyek",
     singular: "proyek",
+    // Bukan /admin/projects: pop-up proyek publik
+    // (`[locale]/@modal/(.)projects/[slug]`) mencegat setiap navigasi klien ke
+    // /<apa saja>/projects/<x> — termasuk /admin/projects/<id> dan /new, yang
+    // lalu menjadi 404 sampai halaman di-refresh.
+    segment: "proyek",
     titleColumn: "title_id",
     tags: ["projects"],
     order: [
@@ -535,8 +542,16 @@ export const LIST_ENTITIES = Object.values(ENTITIES).filter(
   (e) => e.key !== "profile",
 );
 
-export function isEntityKey(value: string): value is EntityKey {
-  return value in ENTITIES && value !== "profile";
+/** Path panel admin untuk sebuah entitas: adminPath("projects", id) → /admin/proyek/<id>. */
+export function adminPath(key: EntityKey, ...rest: string[]) {
+  return ["/admin", ENTITIES[key].segment ?? key, ...rest].join("/");
+}
+
+/** Segmen URL /admin/<segment> → kunci entitas (null bila tidak dikenal). */
+export function entityFromSegment(segment: string): EntityKey | null {
+  return (
+    LIST_ENTITIES.find((e) => (e.segment ?? e.key) === segment)?.key ?? null
+  );
 }
 
 /** Nama kolom database untuk sebuah field (bilingual → _id dan _en). */

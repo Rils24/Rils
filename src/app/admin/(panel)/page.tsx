@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { PageHeader } from "@/components/admin/page-header";
 import { buttonClass } from "@/components/ui/button";
 import { getDashboard } from "@/lib/admin/data";
+import { adminPath } from "@/lib/admin/entities";
 import { formatDate } from "@/lib/admin/format";
 import AdminPanelLoading from "./loading";
 
@@ -17,7 +18,7 @@ async function DashboardContent() {
     {
       label: "Proyek",
       value: data.projects,
-      href: "/admin/projects",
+      href: adminPath("projects"),
       Icon: FolderKanban,
     },
     {
@@ -50,7 +51,10 @@ async function DashboardContent() {
       </ul>
 
       <div className="mt-8 flex flex-wrap gap-2">
-        <Link href="/admin/projects/new" className={buttonClass("primary")}>
+        <Link
+          href={adminPath("projects", "new")}
+          className={buttonClass("primary")}
+        >
           <Plus aria-hidden="true" className="size-4" /> Proyek baru
         </Link>
         <Link href="/admin/profile" className={buttonClass("secondary")}>

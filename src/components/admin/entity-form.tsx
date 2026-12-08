@@ -7,7 +7,12 @@ import { useState } from "react";
 import { FormProvider, useForm, type Resolver } from "react-hook-form";
 import { buttonClass } from "@/components/ui/button";
 import { saveRecord, translateRecord } from "@/lib/admin/actions";
-import { ENTITIES, entitySchema, type EntityKey } from "@/lib/admin/entities";
+import {
+  ENTITIES,
+  adminPath,
+  entitySchema,
+  type EntityKey,
+} from "@/lib/admin/entities";
 import { FieldInput } from "./fields";
 
 type Values = Record<string, unknown>;
@@ -59,7 +64,7 @@ export function EntityForm({
     }
     if (!id) {
       // Data baru: pindah ke halaman edit agar unggahan berikutnya tersimpan ke baris yang sama.
-      router.replace(`/admin/${entityKey}/${result.id}?saved=1`);
+      router.replace(`${adminPath(entityKey, result.id)}?saved=1`);
       return;
     }
     form.reset({ ...form.getValues(), ...result.translated });

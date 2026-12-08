@@ -17,6 +17,7 @@ import {
 import Link, { useLinkStatus } from "next/link";
 import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
+import { adminPath } from "@/lib/admin/entities";
 
 type Item = {
   href: string;
@@ -67,20 +68,28 @@ export function AdminNav({ unreadBadge }: { unreadBadge: ReactNode }) {
     {
       title: "Konten",
       items: [
-        { href: "/admin/projects", label: "Proyek", Icon: FolderKanban },
-        { href: "/admin/categories", label: "Kategori", Icon: Tags },
-        { href: "/admin/services", label: "Layanan", Icon: Wrench },
+        { href: adminPath("projects"), label: "Proyek", Icon: FolderKanban },
+        { href: adminPath("categories"), label: "Kategori", Icon: Tags },
+        { href: adminPath("services"), label: "Layanan", Icon: Wrench },
       ],
     },
     {
       title: "Tentang saya",
       items: [
         { href: "/admin/profile", label: "Profil", Icon: UserRound },
-        { href: "/admin/skills", label: "Skill", Icon: Sparkles },
-        { href: "/admin/experiences", label: "Pengalaman", Icon: Briefcase },
-        { href: "/admin/educations", label: "Pendidikan", Icon: GraduationCap },
-        { href: "/admin/organizations", label: "Organisasi", Icon: Users },
-        { href: "/admin/certifications", label: "Sertifikat", Icon: Award },
+        { href: adminPath("skills"), label: "Skill", Icon: Sparkles },
+        {
+          href: adminPath("experiences"),
+          label: "Pengalaman",
+          Icon: Briefcase,
+        },
+        {
+          href: adminPath("educations"),
+          label: "Pendidikan",
+          Icon: GraduationCap,
+        },
+        { href: adminPath("organizations"), label: "Organisasi", Icon: Users },
+        { href: adminPath("certifications"), label: "Sertifikat", Icon: Award },
       ],
     },
   ];

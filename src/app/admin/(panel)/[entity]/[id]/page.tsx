@@ -5,17 +5,20 @@ import { Suspense } from "react";
 import { EntityForm } from "@/components/admin/entity-form";
 import { PageHeader } from "@/components/admin/page-header";
 import { getCategoryOptions, getRecord } from "@/lib/admin/data";
-import { ENTITIES, isEntityKey, toFormValues } from "@/lib/admin/entities";
+import {
+  ENTITIES,
+  adminPath,
+  entityFromSegment,
+  toFormValues,
+} from "@/lib/admin/entities";
 import AdminPanelLoading from "../../loading";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/admin/[entity]/[id]">): Promise<Metadata> {
-  const { entity } = await params;
+  const key = entityFromSegment((await params).entity);
   return {
-    title: isEntityKey(entity)
-      ? `Edit ${ENTITIES[entity].singular}`
-      : "Tidak ditemukan",
+    title: key ? `Edit ${ENTITIES[key].singular}` : "Tidak ditemukan",
   };
 }
 
@@ -28,11 +31,12 @@ async function EditEntityContent({
   params,
   searchParams,
 }: Pick<PageProps<"/admin/[entity]/[id]">, "params" | "searchParams">) {
-  const [{ entity: key, id }, { saved }] = await Promise.all([
+  const [{ entity: segment, id }, { saved }] = await Promise.all([
     params,
     searchParams,
   ]);
-  if (!isEntityKey(key)) notFound();
+  const key = entityFromSegment(segment);
+  if (!key) notFound();
 
   const entity = ENTITIES[key];
   const [row, categoryOptions] = await Promise.all([
@@ -49,7 +53,7 @@ async function EditEntityContent({
       <PageHeader
         title={title || `Edit ${entity.singular}`}
         description={`Edit ${entity.singular}`}
-        back={{ href: `/admin/${key}`, label: entity.label }}
+        back={{ href: adminPath(key), label: entity.label }}
         action={
           publicPath && typeof row.slug === "string" ? (
             <a

@@ -4,25 +4,28 @@ import { Suspense } from "react";
 import { EntityForm } from "@/components/admin/entity-form";
 import { PageHeader } from "@/components/admin/page-header";
 import { getCategoryOptions } from "@/lib/admin/data";
-import { ENTITIES, isEntityKey, toFormValues } from "@/lib/admin/entities";
+import {
+  ENTITIES,
+  adminPath,
+  entityFromSegment,
+  toFormValues,
+} from "@/lib/admin/entities";
 import AdminPanelLoading from "../../loading";
 
 export async function generateMetadata({
   params,
 }: PageProps<"/admin/[entity]/new">): Promise<Metadata> {
-  const { entity } = await params;
+  const key = entityFromSegment((await params).entity);
   return {
-    title: isEntityKey(entity)
-      ? `Tambah ${ENTITIES[entity].singular}`
-      : "Tidak ditemukan",
+    title: key ? `Tambah ${ENTITIES[key].singular}` : "Tidak ditemukan",
   };
 }
 
 async function NewEntityContent({
   params,
 }: Pick<PageProps<"/admin/[entity]/new">, "params">) {
-  const { entity: key } = await params;
-  if (!isEntityKey(key)) notFound();
+  const key = entityFromSegment((await params).entity);
+  if (!key) notFound();
   const entity = ENTITIES[key];
   const categoryOptions =
     key === "projects" ? await getCategoryOptions() : undefined;
@@ -31,7 +34,7 @@ async function NewEntityContent({
     <>
       <PageHeader
         title={`Tambah ${entity.singular}`}
-        back={{ href: `/admin/${key}`, label: entity.label }}
+        back={{ href: adminPath(key), label: entity.label }}
       />
       <EntityForm
         entityKey={key}

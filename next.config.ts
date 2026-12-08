@@ -13,6 +13,17 @@ const nextConfig: NextConfig = {
   // 2026, Next 16.4.6). Dengan false, request pertama menunggu render lengkap
   // sehingga isi + metadata langsung benar (penting untuk SEO).
   partialPrefetching: false,
+  // Proyek di admin pindah ke /admin/proyek (lihat `segment` di
+  // lib/admin/entities.ts); alamat lama tetap bisa dibuka.
+  async redirects() {
+    return [
+      {
+        source: "/admin/projects/:path*",
+        destination: "/admin/proyek/:path*",
+        permanent: false,
+      },
+    ];
+  },
   experimental: {
     optimizePackageImports: ["motion"],
   },
